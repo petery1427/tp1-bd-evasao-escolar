@@ -10,11 +10,11 @@ trabalho banco de dados
 **Grupo:** [nome ou número do grupo]
 
 ## Integrantes (ordem alfabética)
-- Nome Completo 1
-- Nome Completo 2
-- Nome Completo 3
-- Nome Completo 4
-- Nome Completo 5
+- Pedro igor medeiros cunha
+- Danilo nunes
+- Jackeline
+- Gledson
+- João gabriel
 
 ## Objetivo
 Projetar o banco de dados de um sistema que reúna frequência, desempenho e
