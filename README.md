@@ -9,7 +9,7 @@ trabalho banco de dados
 **Professor:** Dr. Rafael Will M. de Araujo
 **Grupo:** [nome ou número do grupo]
 
-## Integrantes (ordem alfabética)
+## Integrantes
 - Pedro igor medeiros cunha
 - Danilo nunes
 - Jackeline
