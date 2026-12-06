@@ -194,26 +194,6 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 **Responsável:** [nome]
 
-### 4.1 Tabelas
-
-#### `nome_da_tabela`
-
-| Coluna | Tipo | PK | FK | Restrições | Observações |
-|---|---|---|---|---|---|
-| id_exemplo | integer | sim | | NOT NULL | |
-| ... | ... | | | | |
-
-### 4.2 Estratégia de mapeamento da hierarquia
-
-[Justificar: uma tabela por subtipo com PK compartilhada, comparando com as alternativas]
-
-### 4.3 Mapeamento da entidade fraca
-
-[Explicar a PK composta de AULA (oferta + nr_aula)]
-
-### 4.4 Mapeamento dos relacionamentos N:M
-
-[Tabelas associativas e suas PKs compostas]
 
 ---
 
@@ -221,29 +201,6 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 **Responsável:** [nome]
 
-### 5.1 Tabela problemática (não normalizada)
-
-[Tabela de partida, por exemplo BOLETIM]
-
-### 5.2 Dependências funcionais
-
-[Listar as DFs e justificar cada uma com a regra de negócio]
-
-### 5.3 1FN
-
-[Justificativa e resultado]
-
-### 5.4 2FN
-
-[Dependências parciais removidas e resultado]
-
-### 5.5 3FN
-
-[Dependências transitivas removidas e resultado]
-
-### 5.6 Resultado final
-
-[Mostrar que as tabelas obtidas correspondem às do esquema relacional da seção 4]
 
 ---
 
@@ -251,13 +208,6 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 **Responsável:** [nome]
 
-<!-- 5 a 10 tuplas relevantes por tabela principal, com IDs coerentes entre as tabelas (nenhuma FK pode apontar para registro inexistente). -->
-
-#### `nome_da_tabela`
-
-| id_exemplo | ... |
-|---|---|
-| 1 | ... |
 
 ---
 
@@ -265,10 +215,4 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 **Responsável:** [nome]
 
-<!-- Rascunho inicial; o responsável confirma que o modelo consegue respondê-las. -->
 
-1. Quais alunos têm frequência abaixo de 75% no período atual?
-2. Quais alunos tiveram queda de nota entre dois períodos e não receberam nenhuma intervenção?
-3. Qual a taxa de evasão por turma e por ano letivo?
-4. Quais tipos de intervenção mais resultaram em permanência do aluno?
-5. Quais professores têm mais alertas abertos nas suas turmas?
