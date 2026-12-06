@@ -9,11 +9,11 @@
 
 ## Integrantes (ordem alfabética)
 
-- [Nome Completo 1]
-- [Nome Completo 2]
-- [Nome Completo 3]
-- [Nome Completo 4]
-- [Nome Completo 5]
+- Pedro Igor medeiros cunha
+- DANILO NUNES SANTOS
+- Gledson Do Nascimento Silva
+- JOAO GABRIEL DE ALENCAR FONSECA
+- Maria Jaqueline Germano Pinheiro
 
 ## Objetivo
 
