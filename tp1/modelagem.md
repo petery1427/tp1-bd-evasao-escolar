@@ -174,30 +174,6 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 *(A coluna "Onde aparece no modelo" deve ser conferida pelos donos dos módulos na integração final.)*
 
-### 1.9 Glossário
-
-| Termo | Significado neste trabalho |
-|---|---|
-| **Evasão escolar** | Abandono do curso pelo estudante antes da conclusão, registrado como matrícula com situação "evadida". |
-| **Risco de evasão** | Situação em que os dados do aluno indicam maior chance de abandono, como frequência baixa ou queda de desempenho. |
-| **Fator de risco** | Tipo de sinal que pode originar um alerta (item do catálogo `FATOR_RISCO`). |
-| **Alerta de risco** | Registro de que um fator de risco foi identificado para um aluno em uma data. |
-| **Intervenção** | Ação da escola em resposta a um alerta (por exemplo, conversa com o aluno, contato com a família, reforço escolar). |
-| **Matrícula** | Vínculo do aluno com uma turma em um ano letivo, com situação própria. |
-| **Oferta** | Disciplina lecionada por um professor em uma turma. |
-| **Ano letivo / período letivo** | Ano escolar e suas divisões de avaliação `[DEFINIR: bimestres ou trimestres]`. |
-| **Engajamento** | Participação do aluno nas atividades, medida neste modelo pela entrega das atividades. |
-
-### 1.10 Pontos em aberto *(apagar esta subseção antes da entrega)*
-
-1. **Critério de queda de desempenho (RN11):** definir o número e a base de cálculo.
-2. **Nível de ensino e tipo de período:** fundamental ou médio; bimestre ou trimestre.
-3. **Hierarquia:** confirmar com o grupo que é sobreposta e total, e que `RESPONSAVEL` entra como subtipo de `PESSOA`.
-4. **`FREQUENCIA` e `NOTA`:** apontar para `ALUNO` ou para `MATRICULA`? Apontar para `MATRICULA` garante que o aluno pertence à turma da aula ou da avaliação (RN08).
-5. **Engajamento:** hoje é medido só pela entrega de atividades. Decidir se isso basta ou se vale criar uma entidade própria.
-6. **Quem registra a intervenção (RN13):** como representar "professor ou gestor" no esquema (duas FKs opcionais, ou FK para `PESSOA` com validação).
-7. **Atributos de cada entidade:** definidos pelos donos dos módulos no MER; esta seção apenas descreve o conjunto.
-
 
 ---
 
