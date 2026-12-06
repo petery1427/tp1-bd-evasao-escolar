@@ -47,14 +47,6 @@ Este trabalho propõe o projeto de um banco de dados que **centralize frequênci
 - Intervenções realizadas e seus resultados.
 - Motivos de evasão.
 
-**Fora do escopo (nesta versão):**
-
-- Gestão financeira, merenda e transporte escolar.
-- Grade de horários e alocação de salas.
-- Envio de mensagens e notificações às famílias.
-- Autenticação e perfis de acesso dos usuários (aspectos de implementação do sistema).
-- Dados socioeconômicos detalhados das famílias.
-
 ### 1.4 Atores
 
 | Ator | O que registra | O que consulta |
