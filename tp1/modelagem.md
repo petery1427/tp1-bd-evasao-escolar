@@ -179,65 +179,14 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 ## 2. MER
 
-> **Integração e conferência MER↔DER:** [nome] · **Cada módulo é escrito pelo seu responsável.**
+> **Integração e conferência MER↔DER:** [nome] 
 
-<!-- Para cada entidade, copie o bloco de modelo abaixo. Para cada relacionamento, uma linha na tabela de relacionamentos do módulo. -->
-
-### 2.1 Módulo A — Pessoas
-
-**Responsável:** [nome]
-
-#### Entidade `NOME_DA_ENTIDADE`
-
-| Atributo | Tipo | Chave | Obrigatório | Descrição |
-|---|---|---|---|---|
-| id_exemplo | inteiro | PK | sim | Identificador |
-| ... | ... | ... | ... | ... |
-
-**Relacionamentos do módulo**
-
-| Relacionamento | Entidades | Cardinalidade | Atributos | Regra de negócio |
-|---|---|---|---|---|
-| ... | ... | ... | ... | RNxx |
-
-<!-- fim do módulo A -->
-
-### 2.2 Módulo B — Estrutura acadêmica
-
-**Responsável:** [nome]
-
-<!-- Entidades: TURMA, DISCIPLINA, OFERTA, MATRICULA -->
-
-<!-- fim do módulo B -->
-
-### 2.3 Módulo C — Frequência e desempenho
-
-**Responsável:** [nome]
-
-<!-- Entidades: AULA (fraca), AVALIACAO; relacionamentos N:M: FREQUENCIA, NOTA -->
-
-<!-- fim do módulo C -->
-
-### 2.4 Módulo D — Risco e ação
-
-**Responsável:** [nome]
-
-<!-- Entidades: FATOR_RISCO, ALERTA_RISCO, INTERVENCAO, MOTIVO_EVASAO -->
-
-<!-- fim do módulo D -->
 
 ---
 
 ## 3. DER
 
 **Responsável:** [nome]
-
-**Notação:** [Chen ou Crow's Foot] · **Ferramenta:** [draw.io, BrModelo...]
-
-<!-- Quando a imagem estiver pronta, salve em tp1/img/der.png e descomente a linha abaixo. -->
-<!-- ![DER do sistema de prevenção à evasão escolar](img/der.png) -->
-
-**Conferência MER↔DER:** [descrever como foi feita; nenhum elemento pode aparecer só em um dos dois]
 
 ---
 
