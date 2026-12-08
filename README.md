@@ -5,14 +5,14 @@
 **Disciplina:** Banco de Dados
 **Professor:** Dr. Rafael Will M. de Araujo
 **Trabalho:** TP1 — Modelagem de Banco de Dados
-**Grupo:** [nome ou número do grupo]
+**Grupo:** SPEE
 
 ## Integrantes (ordem alfabética)
 
-- Pedro Igor medeiros cunha
-- DANILO NUNES SANTOS
-- Gledson Do Nascimento Silva
-- JOAO GABRIEL DE ALENCAR FONSECA
+- Pedro Igor Medeiros Cunha
+- Danilo Nunes Santos
+- Gledson do Nascimento Silva
+- João Gabriel de Alencar Fonseca
 - Maria Jaqueline Germano Pinheiro
 
 ## Objetivo
