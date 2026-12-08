@@ -49,4 +49,5 @@ tp1/
 
 ## Como o grupo trabalha
 
-Veja o [CONTRIBUTING.md](CONTRIBUTING.md): cada integrante trabalha em branch própria, abre um pull request e outra pessoa revisa antes de entrar na `main`.
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md): 
+
