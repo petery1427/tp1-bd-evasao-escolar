@@ -302,31 +302,87 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 ## 5. Normalização
 
-**Responsável:** [nome]
+**Responsável:** [João Gabriel de Alencar Fonseca]
+
+Para validar o modelo até a 3FN, partimos de uma tabela única que simula os registros antes dispersos em diários e planilhas da escola (`BOLETIM`).
 
 ### 5.1 Tabela problemática (não normalizada)
 
-[Tabela de partida, por exemplo BOLETIM]
+```text
+BOLETIM(
+  id_aluno, cpf_aluno, nome_aluno, dt_nasc_aluno,
+  responsaveis,
+  id_turma, nome_turma, ano_letivo,
+  dt_matricula, situacao, dt_saida, id_motivo_evasao, desc_motivo_evasao,
+  id_disciplina, nome_disciplina, id_professor, cpf_professor, nome_professor,
+  avaliacao, tipo_avaliacao, periodo_letivo, dt_avaliacao, valor_max, nota, entregue
+)
+```
+
+Problemas encontrados:
+- `responsaveis` não é atômico: agrupa múltiplos responsáveis e parentescos em um único campo (ex.: "Maria (Mãe, principal); José (Pai)").
+- Redundância e dependências parciais: dados do aluno, da turma, da matrícula e da oferta se repetem a cada avaliação lançada.
+- Dependências transitivas: nome_professor e cpf_professor dependem de id_professor, e desc_motivo_evasao depende de id_motivo_evasao.
 
 ### 5.2 Dependências funcionais
 
-[Listar as DFs e justificar cada uma com a regra de negócio]
+Com base nas regras de negócio da seção 1.6:
+
+- id_aluno -> cpf_aluno, nome_aluno, dt_nasc_aluno (RN01)
+- (id_aluno, id_responsavel) -> parentesco, responsavel_principal (RN02)
+- id_turma -> nome_turma, ano_letivo (RI03)
+- (id_aluno, id_turma) -> dt_matricula, situacao, dt_saida, id_motivo_evasao (RN03, RN04, RN05)
+- id_motivo_evasao -> desc_motivo_evasao (RI11, RN05)
+- id_disciplina -> nome_disciplina (RI03)
+- (id_turma, id_disciplina) -> id_professor (RN06: uma oferta por disciplina/turma)
+- id_professor -> cpf_professor, nome_professor (RN01)
+- (id_turma, id_disciplina, avaliacao) -> tipo_avaliacao, periodo_letivo, dt_avaliacao, valor_max (RN10)
+- (id_aluno, id_turma, id_disciplina, avaliacao) -> nota, entregue (RN10)
 
 ### 5.3 1FN
 
-[Justificativa e resultado]
+Eliminam-se atributos multivalorados e compostos. O campo `responsaveis` é separado para uma relação própria com atributos atômicos, e define-se a chave primária composta da tabela principal:
+
+- BOLETIM_1FN(id_aluno, cpf_aluno, nome_aluno, dt_nasc_aluno, id_turma, nome_turma, ano_letivo, dt_matricula, situacao, dt_saida, id_motivo_evasao, desc_motivo_evasao, id_disciplina, nome_disciplina, id_professor, cpf_professor, nome_professor, avaliacao, tipo_avaliacao, periodo_letivo, dt_avaliacao, valor_max, nota, entregue) — PK: (id_aluno, id_turma, id_disciplina, avaliacao)
+- RESPONSAVEL(id_responsavel, cpf_responsavel, nome_responsavel) — PK: (id_responsavel)
+- ALUNO_RESPONSAVEL(id_aluno, id_responsavel, parentesco, responsavel_principal) — PK: (id_aluno, id_responsavel)
 
 ### 5.4 2FN
 
-[Dependências parciais removidas e resultado]
+Na BOLETIM_1FN, removem-se as dependências parciais em relação à chave (id_aluno, id_turma, id_disciplina, avaliacao):
+
+- Depende só de id_aluno: ALUNO(id_aluno, cpf_aluno, nome_aluno, dt_nasc_aluno)
+- Depende só de id_turma: TURMA(id_turma, nome_turma, ano_letivo)
+- Depende só de id_disciplina: DISCIPLINA(id_disciplina, nome_disciplina)
+- Depende de (id_aluno, id_turma): MATRICULA(id_aluno, id_turma, dt_matricula, situacao, dt_saida, id_motivo_evasao, desc_motivo_evasao)
+- Depende de (id_turma, id_disciplina): OFERTA(id_turma, id_disciplina, id_professor, cpf_professor, nome_professor)
+- Depende de (id_turma, id_disciplina, avaliacao): AVALIACAO(id_turma, id_disciplina, avaliacao, tipo_avaliacao, periodo_letivo, dt_avaliacao, valor_max)
+- Depende da chave completa: NOTA(id_aluno, id_turma, id_disciplina, avaliacao, nota, entregue)
+
+ALUNO_RESPONSAVEL já está na 2FN, pois parentesco e responsavel_principal dependem da chave inteira (id_aluno, id_responsavel).
 
 ### 5.5 3FN
 
-[Dependências transitivas removidas e resultado]
+Eliminam-se as dependências transitivas entre atributos não-chave:
+
+- Em MATRICULA, id_motivo_evasao -> desc_motivo_evasao origina MOTIVO_EVASAO:
+  - MOTIVO_EVASAO(id_motivo_evasao, desc_motivo_evasao)
+  - MATRICULA(id_aluno, id_turma, dt_matricula, situacao, dt_saida, id_motivo_evasao)
+- Em OFERTA, id_professor -> cpf_professor, nome_professor origina PROFESSOR:
+  - PROFESSOR(id_professor, cpf_professor, nome_professor)
+  - OFERTA(id_turma, id_disciplina, id_professor)
+- Dados pessoais comuns (RN01): cpf, nome e dt_nasc são centralizados em PESSOA, ficando em ALUNO, PROFESSOR, GESTOR e RESPONSAVEL apenas a PK compartilhada com PESSOA e os atributos próprios de cada papel.
 
 ### 5.6 Resultado final
 
-[Mostrar que as tabelas obtidas correspondem às do esquema relacional da seção 4]
+As relações resultantes correspondem às tabelas do esquema relacional da seção 4 (com uso de chaves substitutas como id_matricula, id_oferta e id_avaliacao, quando adotadas no mapeamento):
+
+- Módulo A: PESSOA, ALUNO, PROFESSOR, GESTOR, RESPONSAVEL, ALUNO_RESPONSAVEL
+- Módulo B: TURMA, DISCIPLINA, OFERTA, MATRICULA, MOTIVO_EVASAO
+- Módulo C: AVALIACAO, NOTA, além de AULA (identificada por (id_oferta, nr_aula), RN07) e FREQUENCIA (RN08), ambas também na 3FN
+- Módulo D: FATOR_RISCO, ALERTA_RISCO e INTERVENCAO, já na 3FN por separarem o catálogo de fatores (RN12) e referenciarem apenas as chaves do alerta e do responsável pelo registro (RN13)
+
+Atributos derivados (como percentual de frequência e média por período) não são armazenados, evitando redundância.
 
 ---
 
