@@ -441,29 +441,86 @@ A especialização apresenta **USUARIO** como supertipo e **ESTUDANTE**, **PROFE
 Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), contemplando as entidades, seus atributos, a especialização ISA e os relacionamentos com suas respectivas cardinalidades.
 
 ## 4. Esquema Relacional
+## 4. Esquema Relacional
 
-**Responsável:** [nome]
+**Responsável:** [Pedro igor medeiros]
 
-### 4.1 Tabelas
+O MER/DER (15 entidades) resulta em **18 tabelas**: 15 de entidades e 3 de relacionamentos N:M.
 
-#### `nome_da_tabela`
+### 4.1 Convenções
 
-| Coluna | Tipo | PK | FK | Restrições | Observações |
-|---|---|---|---|---|---|
-| id_exemplo | integer | sim | | NOT NULL | |
-| ... | ... | | | | |
+- Nomes em português, `snake_case`, no singular, sem abreviações. Chave primária de entidade forte: `id_<entidade>`, inteira e gerada automaticamente.
+- Nas tabelas abaixo, **negrito** marca a chave primária (ou parte dela), `FK → x` indica chave estrangeira e `UQ` indica valor único.
+- Domínios fechados (situação, nível, status...) ficam em minúsculas e sem acento, e os valores permitidos são restringidos por `CHECK`.
 
-### 4.2 Estratégia de mapeamento da hierarquia
+### 4.2 Tabelas
 
-[Justificar: uma tabela por subtipo com PK compartilhada, comparando com as alternativas]
+#### Módulo A — Pessoas
 
-### 4.3 Mapeamento da entidade fraca
+| Tabela | Colunas | Observações |
+|---|---|---|
+| `pessoa` | **id_pessoa**, cpf (UQ), nome, contato, data_nascimento | RN01: CPF único, com 11 dígitos |
+| `aluno` | **id_aluno** (FK → pessoa), codigo_aluno (UQ) | PK compartilhada com `pessoa` |
+| `professor` | **id_professor** (FK → pessoa), formacao | PK compartilhada com `pessoa` |
+| `gestor` | **id_gestor** (FK → pessoa), cargo | Cargo: diretor, coordenador ou orientador |
+| `responsavel` | **id_responsavel** (FK → pessoa) | Sem atributos próprios |
+| `aluno_responsavel` | **id_aluno** (FK → aluno), **id_responsavel** (FK → responsavel), parentesco, responsavel_principal | N:M. RN02: no máximo um responsável principal por aluno |
 
-[Explicar a PK composta de AULA (oferta + nr_aula)]
+#### Módulo B — Estrutura acadêmica
 
-### 4.4 Mapeamento dos relacionamentos N:M
+| Tabela | Colunas | Observações |
+|---|---|---|
+| `turma` | **id_turma**, nome, ano_letivo | `UQ (nome, ano_letivo)` |
+| `disciplina` | **id_disciplina**, nome (UQ), carga_horaria | |
+| `motivo_evasao` | **id_motivo_evasao**, descricao (UQ) | Catálogo |
+| `oferta` | **id_oferta**, id_turma (FK → turma), id_disciplina (FK → disciplina), id_professor (FK → professor) | Associativa. RN06: `UQ (id_turma, id_disciplina)` |
+| `matricula` | **id_matricula**, id_aluno (FK → aluno), id_turma (FK → turma), data_matricula, situacao, data_saida, id_motivo_evasao (FK → motivo_evasao, opcional) | Associativa. RN04: situação ativa, transferida, concluida ou evadida. RN05: `CHECK` exige data de saída e motivo quando evadida, e motivo vazio nas demais |
 
-[Tabelas associativas e suas PKs compostas]
+#### Módulo C — Frequência e desempenho
+
+| Tabela | Colunas | Observações |
+|---|---|---|
+| `aula` | **id_oferta** (FK → oferta), **nr_aula**, data_aula, conteudo | Entidade fraca de `oferta`, com PK composta. Removida junto com a oferta (`ON DELETE CASCADE`) |
+| `frequencia` | **id_aluno** (FK → aluno), **id_oferta** e **nr_aula** (FK composta → aula), presente, justificativa | N:M. Justificativa só existe quando `presente` é falso |
+| `avaliacao` | **id_avaliacao**, id_oferta (FK → oferta), tipo, periodo_letivo, data_avaliacao, valor_maximo | Tipo: prova, trabalho ou atividade. Período de 1 a 4 (bimestres) |
+| `nota` | **id_aluno** (FK → aluno), **id_avaliacao** (FK → avaliacao), nota, entregue | N:M. Sem entrega, a nota é nula. A nota deve ficar entre 0 e `valor_maximo` (RN10) |
+
+#### Módulo D — Risco e ação
+
+| Tabela | Colunas | Observações |
+|---|---|---|
+| `fator_risco` | **id_fator_risco**, nome (UQ), descricao | Catálogo. Ex.: `frequencia_baixa`, `queda_desempenho` |
+| `alerta_risco` | **id_alerta_risco**, id_aluno (FK → aluno), id_fator_risco (FK → fator_risco), data_alerta, nivel, status | RN12. Nível: baixo, medio ou alto. Status: aberto, em_acompanhamento ou resolvido |
+| `intervencao` | **id_intervencao**, id_alerta_risco (FK → alerta_risco), id_professor (FK → professor), id_gestor (FK → gestor), data_intervencao, tipo, resultado | RN13: `CHECK` exige exatamente um entre `id_professor` e `id_gestor`. Tipo (proposta): conversa_com_aluno, contato_com_responsavel, reforco_escolar ou encaminhamento. Resultado (proposta): em_andamento, efetivo, parcialmente_efetivo ou sem_efeito |
+
+### 4.3 Estratégia de mapeamento da hierarquia
+
+`PESSOA` é supertipo de `ALUNO`, `PROFESSOR`, `GESTOR` e `RESPONSAVEL` (especialização total e sobreposta). Foi adotada **uma tabela para o supertipo e uma para cada subtipo**, com a PK do subtipo compartilhada com `pessoa` (PK e FK ao mesmo tempo).
+
+- **Tabela única:** teria muitas colunas nulas (`codigo_aluno`, `formacao`, `cargo`) e não representaria bem quem exerce dois papéis.
+- **Apenas subtipos:** repetiria CPF, nome e contato em quatro tabelas, com risco de divergência, e o CPF único (RN01) não seria garantido entre elas.
+- **Supertipo + subtipos (adotada):** cada pessoa tem uma única linha com CPF único, e cada papel acrescenta uma linha na tabela do subtipo.
+
+**Custos aceitos:** obter o nome do aluno exige uma junção com `pessoa`, e a regra "toda pessoa exerce ao menos um papel" não é imposta por PK/FK, e sim pela aplicação.
+
+### 4.4 Entidade fraca, N:M e entidades associativas
+
+- **Entidade fraca `AULA`:** a PK é composta por `(id_oferta, nr_aula)`, ou seja, a chave da oferta mais a chave parcial `nr_aula` (RN07). O par é único, mas a numeração sequencial fica a cargo da aplicação.
+- **Relacionamentos N:M:** viram tabelas com PK composta pelas chaves das entidades: `aluno_responsavel` `(id_aluno, id_responsavel)`, `frequencia` `(id_aluno, id_oferta, nr_aula)` e `nota` `(id_aluno, id_avaliacao)`.
+- **`MATRICULA` e `OFERTA`:** têm PK substituta, porque `aula` e `avaliacao` referenciam a oferta por uma única coluna. A chave natural da oferta é protegida por `UNIQUE`. Em `matricula` não há `UNIQUE (id_aluno, id_turma)`, para permitir que um aluno evadido volte à mesma turma.
+
+### 4.5 Regras de negócio que não cabem em restrições simples
+
+Tudo que cabe em PK, FK, `UNIQUE` e `CHECK` está nas tabelas acima. Três regras envolvem mais de uma tabela e precisam ser validadas na implementação:
+
+| Regra | Por que PK, FK, `UNIQUE` e `CHECK` não bastam |
+|---|---|
+| RN03: uma matrícula ativa por aluno em cada ano letivo | O ano letivo está em `turma`, e uma restrição em `matricula` não enxerga outra tabela |
+| RN08: frequência só de aluno matriculado na turma da oferta | Exige consultar `matricula` e `oferta` |
+| RN10: nota não pode passar do valor máximo | O limite está em `avaliacao` |
+
+As regras RN09 e RN11 (geração dos alertas por frequência baixa e queda de desempenho) são calculadas por consulta ou pela aplicação. A regra "todo aluno tem ao menos um responsável" (RN02) também é validada pela aplicação.
+
 
 ---
 
