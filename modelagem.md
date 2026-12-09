@@ -306,8 +306,6 @@ Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escol
 
 **Diagrama Entidade-Relacionamento (DER)**  
 **Notação:** Chen
-**Diagrama Entidade-Relacionamento (DER)**  
-**Notação:** Chen
 
 ---
 
@@ -321,28 +319,41 @@ Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escol
 
 | Entidade | Atributos |
 |---|---|
-| **USUARIO** | `id_usuario` (chave primária), `nome`, `email`, `senha` |
-| **ESTUDANTE** | `matricula`, `data_nascimento` |
-| **PROFESSOR** | `especialidade` |
-| **GESTOR** | `cargo` |
-| **PARTICIPACAO** | `id_participacao` (chave primária), `descricao_atividade`, `data`, `situacao_participacao` |
-| **ALERTA_RISCO** | `id_alerta` (chave primária), `status`, `motivo`, `data`, `nivel_risco` |
-| **ACAO_PREVENTIVA** | `id_acao` (chave primária), `resultado`, `data`, `descricao` |
-| **TURMA** | `id_turma` (chave primária), `nome`, `ano_letivo` |
-| **DISCIPLINA** | `id_disciplina` (chave primária), `carga_horaria`, `nome` |
-| **AVALIACAO** | `id_avaliacao` (chave primária), `tipo`, `titulo`, `data` |
-| **FREQUENCIA** | `id_frequencia` (chave primária), `situacao`, `data` |
+| **PESSOA** | `CPF` (identificador), `nome`, `contato`, `data_nascimento` |
+| **RESPONSAVEL** | — (sem atributos próprios) |
+| **ALUNO** | — (sem atributos próprios) |
+| **PROFESSOR** | — (sem atributos próprios) |
+| **GESTOR** | — (sem atributos próprios) |
+| **MATRICULA** | `data_matricula`, `situacao`, `data_saida` |
+| **TURMA** | `ano_letivo` |
+| **DISCIPLINA** | `componente_curricular` |
+| **OFERTA** | — (sem atributos próprios) |
+| **MOTIVO_EVASAO** | — (sem atributos próprios) |
+| **AULA** (entidade fraca) | `numero_sequencial` (chave parcial), `data`, `conteudo` |
+| **AVALIACAO** | `tipo`, `periodo_letivo`, `data`, `valor_maximo` |
+| **INTERVENCAO** | `data`, `tipo`, `responsavel_registro`, `resultado` |
+| **ALERTA_RISCO** | `data`, `nivel`, `status` |
+| **FATOR_RISCO** | — (sem atributos próprios) |
+
+### Atributos de relacionamentos
+
+| Relacionamento | Atributos |
+|---|---|
+| **responde_por** | `responsavel_principal`, `parentesco` |
+| **frequenta** | `presente`, `justificativa` |
+| **é_avaliado_em** | `nota`, `entregue` |
 
 ---
 
 ## 2. Especialização (ISA)
 
-A especialização apresenta **USUARIO** como supertipo e **ESTUDANTE**, **PROFESSOR** e **GESTOR** como subtipos.
+A especialização apresenta **PESSOA** como supertipo e **RESPONSAVEL**, **ALUNO**, **PROFESSOR** e **GESTOR** como subtipos. A restrição é **total e sobreposta**: toda pessoa é ao menos um dos subtipos e pode ser mais de um ao mesmo tempo.
 
 | Classificação | Entidade | Cardinalidade |
 |---|---|---|
-| Supertipo | **USUARIO** | `(1,1)` |
-| Subtipo | **ESTUDANTE** | `(0,1)` |
+| Supertipo | **PESSOA** | `(1,1)` |
+| Subtipo | **RESPONSAVEL** | `(0,1)` |
+| Subtipo | **ALUNO** | `(0,1)` |
 | Subtipo | **PROFESSOR** | `(0,1)` |
 | Subtipo | **GESTOR** | `(0,1)` |
 
@@ -352,20 +363,22 @@ A especialização apresenta **USUARIO** como supertipo e **ESTUDANTE**, **PROFE
 
 | Relacionamento | Entidade de origem | Entidade de destino | Cardinalidade |
 |---|---|---|---|
-| **responsavel** | USUARIO `(0..*)` | ACAO_PREVENTIVA `(1..1)` | `1:N` |
-| **possui** | ESTUDANTE `(0..*)` | PARTICIPACAO `(1..1)` | `1:N` |
-| **recebe** | ESTUDANTE `(0..*)` | ALERTA_RISCO `(1..1)` | `1:N` |
-| **participa** | ESTUDANTE `(0..*)` | TURMA `(0..*)` | `N:M` |
-| **cursa** | ESTUDANTE `(0..*)` | DISCIPLINA `(0..*)` | `N:M` |
-| **realiza** | ESTUDANTE `(0..*)` | AVALIACAO `(0..*)` | `N:M` |
-| **possui** | ESTUDANTE `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
-| **elabora** | PROFESSOR `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
-| **registra** | PROFESSOR `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
-| **possui** | DISCIPLINA `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
-| **contextualiza** | DISCIPLINA `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
-| **contextualiza** | TURMA `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
-| **origina** | ALERTA_RISCO `(0..*)` | ACAO_PREVENTIVA `(1..1)` | `1:N` |
-
+| **responde_por** | RESPONSAVEL `(0..*)` | ALUNO `(1..*)` | `N:M` |
+| **faz** | ALUNO `(0..*)` | MATRICULA `(1..1)` | `1:N` |
+| **refere_se_a** | TURMA `(0..*)` | MATRICULA `(1..1)` | `1:N` |
+| **justifica_evasao** | MOTIVO_EVASAO `(0..*)` | MATRICULA `(0..1)` | `1:N` |
+| **tem_oferta** | TURMA `(0..*)` | OFERTA `(1..1)` | `1:N` |
+| **é_ofertada** | DISCIPLINA `(0..*)` | OFERTA `(1..1)` | `1:N` |
+| **leciona** | PROFESSOR `(0..*)` | OFERTA `(1..1)` | `1:N` |
+| **possui_aula** (identificador) | OFERTA `(0..*)` | AULA `(1..1)` | `1:N` |
+| **possui_avaliacao** | OFERTA `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
+| **frequenta** | ALUNO `(0..*)` | AULA `(0..*)` | `N:M` |
+| **é_avaliado_em** | ALUNO `(0..*)` | AVALIACAO `(0..*)` | `N:M` |
+| **recebe** | ALUNO `(0..*)` | ALERTA_RISCO `(0..1)` | `1:N` |
+| **originado_por** | FATOR_RISCO `(0..*)` | ALERTA_RISCO `(1..1)` | `1:N` |
+| **gera** | ALERTA_RISCO `(0..*)` | INTERVENCAO `(1..1)` | `1:N` |
+| **registra** | PROFESSOR `(0..*)` | INTERVENCAO `(0..1)` | `1:N` |
+| **registra** | GESTOR `(0..*)` | INTERVENCAO `(0..1)` | `1:N` |
 ---
 
 ## 4. Observação
