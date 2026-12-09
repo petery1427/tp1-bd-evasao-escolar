@@ -505,6 +505,49 @@ Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer pouca
 
 ## 7. Consultas em Linguagem Natural
 
-**Responsável:** [nome]
+---
+
+**Responsáveis:** Danilo Nunes Santos & Maria Jaqueline Germano Pinheiro 
+Foram elaboradas seis consultas com o objetivo de demonstrar como o banco de dados pode ser utilizado para obter informações importantes sobre os alunos, acompanhar seu desempenho e identificar possíveis situações de risco de evasão escolar.
+
+  ### 1. Consulta de alertas de risco
+
+**Pergunta:** Quais alunos possuem alertas de risco registrados e quais são os fatores que originaram esses alertas?
+
+**Resultado esperado:** apresentar os alunos que possuem alertas, os fatores de risco associados, o nível de risco e o status de cada alerta.
+
+  ### 2. Consulta de disciplinas por turma
+
+**Pergunta:** Quais disciplinas são ofertadas em cada turma?
+
+**Resultado esperado:** apresentar as turmas, o ano letivo e as respectivas disciplinas ofertadas.
+
+  ### 3. Consulta de matrículas
+
+**Pergunta:** Quais alunos estão matriculados em cada turma e qual é a situação de suas matrículas?
+
+**Resultado esperado:** apresentar os alunos vinculados às turmas, o ano letivo e a situação de cada matrícula.
+
+  ### 4. Consulta de frequência dos alunos
+
+**Pergunta:** Quais alunos possuem registros de faltas nas aulas e quais são as justificativas informadas?
+
+**Resultado esperado:** apresentar os registros de frequência dos alunos, identificando presença ou ausência e as respectivas justificativas.
+
+  ### 5. Consulta de resultados das avaliações
+
+**Pergunta:** Quais foram as notas obtidas pelos alunos nas avaliações e quais atividades foram entregues?
+
+**Resultado esperado:** apresentar os alunos, as avaliações realizadas, as notas registradas e a informação sobre a entrega das atividades.
+
+  ### 6. Consulta de intervenções realizadas
+
+**Pergunta:** Quais intervenções foram realizadas para os alunos que possuem alertas de risco e quais foram os resultados dessas ações?
+
+**Resultado esperado:** apresentar as intervenções registradas, suas datas, tipos e resultados, permitindo acompanhar as ações realizadas para prevenir a evasão escolar.
+
+---
+
+
 
 
