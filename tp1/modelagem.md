@@ -420,29 +420,47 @@ Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), 
 
 Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer poucas tabelas em que se conectam, assim ficando mais simples de entender e explicar, sem fazer algo exorbitante.
 
-### USUARIO (3 TUPLAS)
-| id_usuario | nome        | email                 | senha  |
-|------------|-------------|-----------------------|--------|
-|1           |Lucas Almeida|lucas.almeida@email.com|hash_001|
-|2           |Beatriz Souza|beatriz.souza@email.com|hash_002|
-|3           |Pedro Lima   |pedro.lima@email.com   |hash_003|
+### PESSOA (5 TUPLAS)
+| id_pessoa (PK) | cpf (UQ) | nome | contato | data_nascimento |
+|---|---|---|---|---|
+| 1 | 11111111111 | Ana Silva | 88990000001 | 2008-03-12 |
+| 2 | 22222222222 | Bruno Costa | 88990000002 | 2007-07-20 |
+| 3 | 33333333333 | Carla Souza | 88990000003 | 2008-11-05 |
+| 4 | 44444444444 | Marcos Oliveira | 88990000004 | 1985-04-10 |
+| 5 | 55555555555 | Júlia Ferreira | 88990000005 | 1990-06-18 |
 
-
-### ESTUDANTE (2 tuplas, reaproveitando o id de dois usuários)
-| id_usuario | matricula | data_nascimento |
-|------------|-----------|-----------------|
-|1           |2024001    |2008-03-15       |
-|2           |2024002    |2007-11-15       |
-
-### Amostra de Dados
-
-## Amostra de Dados
-
-### 1. Tabela TURMA (1 tupla)
-
-| id_turma (PK) | ano_letivo |
+### ALUNO (3 TUPLAS)
+| id_aluno (PK/FK) | codigo_aluno (UQ) |
 |---|---|
-| 1 | 2026 |
+| 1 | ALU001 |
+| 2 | ALU002 |
+| 3 | ALU003 |
+
+### PROFESSOR (2 TUPLAS)
+| id_professor (PK/FK) | formacao |
+|---|---|
+| 4 | Matemática |
+| 5 | Letras |
+
+### TURMA (5 TUPLAS)
+| id_turma (PK) | nome | ano_letivo |
+|---|---|---|
+| 1 | 1º Ano A | 2026 |
+| 2 | 1º Ano B | 2026 |
+| 3 | 2º Ano A | 2026 |
+| 4 | 2º Ano B | 2026 |
+| 5 | 3º Ano A | 2026 |
+
+### DISCIPLINA (5 TUPLAS)
+| id_disciplina (PK) | nome (UQ) | carga_horaria |
+|---|---|---|
+| 1 | Matemática | 80 |
+| 2 | Português | 80 |
+| 3 | História | 60 |
+| 4 | Geografia | 60 |
+| 5 | Ciências | 60 |
+
+
 
 ### 2. Tabela OFERTA (1 tupla)
 
