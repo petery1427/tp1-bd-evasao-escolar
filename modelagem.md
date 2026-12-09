@@ -170,146 +170,97 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 # MER — Educação: Evasão Escolar
 
-```mermaid
-erDiagram
-    %% Generalização ISA (total e sobreposta)
-    PESSOA ||--o| RESPONSAVEL : "ISA"
-    PESSOA ||--o| ALUNO : "ISA"
-    PESSOA ||--o| PROFESSOR : "ISA"
-    PESSOA ||--o| GESTOR : "ISA"
+Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escolar" (notação de Chen).
 
-    %% responde_por (RESPONSAVEL M : N ALUNO)
-    RESPONSAVEL ||..o{ responde_por : "responde_por"
-    ALUNO ||..|{ responde_por : "responde_por"
+**Legenda**
 
-    %% faz
-    ALUNO ||..o{ MATRICULA : "faz"
+- **Atributo em negrito** = identificador (chave parcial, quando indicado).
+- `1`, `N`, `M` = cardinalidade de cada lado do relacionamento.
+- Participação **total** = todas as ocorrências da entidade participam do relacionamento (linha dupla no DER). Participação **parcial** = linha simples.
 
-    %% frequenta (ALUNO N : M AULA)
-    ALUNO ||..o{ frequenta : "frequenta"
-    AULA ||..o{ frequenta : "frequenta"
+**Módulos**
 
-    %% é_avaliado_em (ALUNO N : M AVALIACAO)
-    ALUNO ||..o{ "é_avaliado_em" : "é_avaliado_em"
-    AVALIACAO ||..o{ "é_avaliado_em" : "é_avaliado_em"
+- A — Pessoas
+- B — Estrutura acadêmica
+- C — Frequência e desempenho
+- D — Risco e ação
 
-    %% recebe
-    ALUNO |o..o{ ALERTA_RISCO : "recebe"
+---
 
-    %% refere_se_a
-    TURMA ||..o{ MATRICULA : "refere_se_a"
+## A — Pessoas
 
-    %% justifica_evasao
-    MOTIVO_EVASAO |o..o{ MATRICULA : "justifica_evasao"
+### Entidades
 
-    %% tem_oferta
-    TURMA ||..o{ OFERTA : "tem_oferta"
+- **PESSOA** (**CPF**, nome, contato, data_nascimento)
+- **RESPONSAVEL** — especialização de PESSOA
+- **ALUNO** — especialização de PESSOA
+- **PROFESSOR** — especialização de PESSOA
+- **GESTOR** — especialização de PESSOA
 
-    %% é_ofertada
-    DISCIPLINA ||..o{ OFERTA : "é_ofertada"
+### Generalização / Especialização
 
-    %% possui_aula (relacionamento identificador de entidade fraca)
-    OFERTA ||--o{ AULA : "possui_aula"
+- **ISA:** PESSOA se especializa em RESPONSAVEL, ALUNO, PROFESSOR e GESTOR.
+  - Restrição: **total e sobreposta** (toda PESSOA é ao menos um dos tipos e pode ser mais de um).
 
-    %% possui_avaliacao
-    OFERTA ||..o{ AVALIACAO : "possui_avaliacao"
+### Relacionamentos
 
-    %% leciona
-    PROFESSOR ||..o{ OFERTA : "leciona"
+- **responde_por**
+  - Entidades: RESPONSAVEL (M) — ALUNO (N)
+  - Cardinalidade: N:M
+  - Participação: ALUNO total; RESPONSAVEL parcial
+  - Atributos: responsavel_principal, parentesco
+  - Leitura: um RESPONSAVEL responde por vários ALUNOs; todo ALUNO tem ao menos um RESPONSAVEL.
 
-    %% registra (PROFESSOR ou GESTOR - RN13)
-    PROFESSOR |o..o{ INTERVENCAO : "registra"
-    GESTOR |o..o{ INTERVENCAO : "registra"
+---
 
-    %% gera
-    ALERTA_RISCO ||..o{ INTERVENCAO : "gera"
+## B — Estrutura acadêmica
 
-    %% originado_por
-    FATOR_RISCO ||..o{ ALERTA_RISCO : "originado_por"
+### Entidades
 
-    PESSOA {
-        atributo CPF PK
-        atributo nome
-        atributo contato
-        atributo data_nascimento
-    }
+- **MATRICULA** (data_matricula, situacao, data_saida)
+- **TURMA** (ano_letivo)
+- **DISCIPLINA** (componente_curricular)
+- **OFERTA** (sem atributos)
+- **MOTIVO_EVASAO** (sem atributos)
+- Entidades de outros módulos usadas aqui: ALUNO (A), PROFESSOR (A)
 
-    RESPONSAVEL {
-        atributo CPF PK, FK
-    }
+### Relacionamentos
 
-    ALUNO {
-        atributo CPF PK, FK
-    }
+- **faz**
+  - Entidades: ALUNO (1) — MATRICULA (N)
+  - Cardinalidade: 1:N
+  - Participação: MATRICULA total; ALUNO parcial
+  - Leitura: um ALUNO faz várias MATRICULAs; toda MATRICULA é feita por um ALUNO.
 
-    PROFESSOR {
-        atributo CPF PK, FK
-    }
+- **refere_se_a**
+  - Entidades: TURMA (1) — MATRICULA (N)
+  - Cardinalidade: 1:N
+  - Participação: MATRICULA total; TURMA parcial
+  - Leitura: toda MATRICULA se refere a uma TURMA; uma TURMA pode ter várias MATRICULAs.
 
-    GESTOR {
-        atributo CPF PK, FK
-    }
+- **justifica_evasao**
+  - Entidades: MOTIVO_EVASAO (1) — MATRICULA (N)
+  - Cardinalidade: 1:N
+  - Participação: parcial em ambos
+  - Leitura: um MOTIVO_EVASAO pode justificar várias MATRICULAs.
 
-    responde_por {
-        atributo CPF_responsavel PK, FK
-        atributo CPF_aluno PK, FK
-        atributo responsavel_principal
-        atributo parentesco
-    }
+- **tem_oferta**
+  - Entidades: TURMA (1) — OFERTA (N)
+  - Cardinalidade: 1:N
+  - Participação: OFERTA total; TURMA parcial
+  - Leitura: uma TURMA tem várias OFERTAs; toda OFERTA pertence a uma TURMA.
 
-    MATRICULA {
-        atributo CPF_aluno FK
-        atributo data_matricula
-        atributo situacao
-        atributo data_saida
-    }
+- **é_ofertada**
+  - Entidades: DISCIPLINA (1) — OFERTA (N)
+  - Cardinalidade: 1:N
+  - Participação: OFERTA total; DISCIPLINA parcial
+  - Leitura: uma DISCIPLINA é ofertada em várias OFERTAs; toda OFERTA é de uma DISCIPLINA.
 
-    frequenta {
-        atributo CPF_aluno FK
-        atributo presente
-        atributo justificativa
-    }
-
-    "é_avaliado_em" {
-        atributo CPF_aluno FK
-        atributo nota
-        atributo entregue
-    }
-
-    AULA {
-        atributo numero_sequencial PK "chave parcial (entidade fraca)"
-        atributo data
-        atributo conteudo
-    }
-
-    AVALIACAO {
-        atributo tipo
-        atributo periodo_letivo
-        atributo data
-        atributo valor_maximo
-    }
-
-    TURMA {
-        atributo ano_letivo
-    }
-
-    DISCIPLINA {
-        atributo componente_curricular
-    }
-
-    INTERVENCAO {
-        atributo data
-        atributo tipo
-        atributo responsavel_registro
-        atributo resultado
-    }
-
-    ALERTA_RISCO {
-        atributo data
-        atributo nivel
-        atributo status
-    }
-```
+- **leciona**
+  - Entidades: PROFESSOR (1) — OFERTA (N)
+  - Cardinalidade: 1:N
+  - Participação: OFERTA total; PROFESSOR parcial
+  - Leitura: um PROFESSOR leciona várias OFERTAs; toda OFERTA é lecionada por um PROFESSOR
 
 ## 3. DER
 
