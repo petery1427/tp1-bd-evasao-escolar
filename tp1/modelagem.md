@@ -462,31 +462,8 @@ Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer pouca
 
 
 
-### 2. Tabela OFERTA (1 tupla)
+<img width="823" height="603" alt="image" src="https://github.com/user-attachments/assets/443ef6f7-5cec-4727-bd81-7d99740971e2" />
 
-| id_oferta (PK) | id_turma (FK) | id_disciplina (FK) | id_professor (FK) |
-|---|---|---|---|
-| 1 | 1 | 1 | 2 |
-
-### 3. Tabela MATRICULA (1 tupla)
-
-| id_matricula (PK) | id_aluno (FK) | id_turma (FK) | situacao |
-|---|---|---|---|
-| 1 | 1 | 1 | ativa |
-
-### 4. Tabela FATOR_RISCO (1 tupla)
-
-| id_fator_risco (PK) | nome | descricao |
-|---|---|---|
-| 1 | frequencia_baixa | Muitas faltas nas aulas |
-
-### 5. Tabela ALERTA_RISCO (1 tupla)
-
-| id_alerta_risco (PK) | id_aluno (FK) | id_fator_risco (FK) | nivel | status |
-|---|---|---|---|---|
-| 1 | 1 | 1 | alto | aberto |
-
-**Observação:** Os dados são fictícios e os identificadores utilizados nas chaves estrangeiras devem corresponder aos registros existentes nas respectivas tabelas.
 
 ## 7. Consultas em Linguagem Natural
 
