@@ -236,6 +236,7 @@ Representa a entidade principal da especialização.
 - `motivo`
 - `data`
 - `nivel_risco`
+- `id_estudante`
 
 ### 2.7. ACAO_PREVENTIVA
 
