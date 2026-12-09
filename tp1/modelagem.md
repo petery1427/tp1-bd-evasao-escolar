@@ -368,7 +368,7 @@ Modelo Entidade-Relacionamento (textual e conceitual) **"Educação: Evasão Esc
 | **AVALIACAO** | `tipo`, `periodo_letivo`, `data`, `valor_maximo` |
 | **INTERVENCAO** | `data`, `tipo`, `responsavel_registro`, `resultado` |
 | **ALERTA_RISCO** | `data`, `nivel`, `status` |
-| **FATOR_RISCO** | — (sem atributos próprios) |
+| **FATOR_RISCO** | — (nome, descricao) |
 
 ### Atributos de relacionamentos
 
