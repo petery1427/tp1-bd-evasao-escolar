@@ -224,48 +224,88 @@ Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escol
 - **MOTIVO_EVASAO** (sem atributos)
 - Entidades de outros módulos usadas aqui: ALUNO (A), PROFESSOR (A)
 
+---
+
+## C — Frequência e desempenho
+
+### Entidades
+
+- **AULA** (**numero_sequencial**, data, conteudo) — entidade fraca; `numero_sequencial` é chave parcial; identificada por OFERTA
+- **AVALIACAO** (tipo, periodo_letivo, data, valor_maximo)
+- Entidades de outros módulos usadas aqui: ALUNO (A), OFERTA (B)
+
 ### Relacionamentos
 
-- **faz**
-  - Entidades: ALUNO (1) — MATRICULA (N)
+- **possui_aula** (relacionamento identificador)
+  - Entidades: OFERTA (1) — AULA (N)
   - Cardinalidade: 1:N
-  - Participação: MATRICULA total; ALUNO parcial
-  - Leitura: um ALUNO faz várias MATRICULAs; toda MATRICULA é feita por um ALUNO.
+  - Participação: AULA total; OFERTA parcial
+  - Leitura: uma OFERTA possui várias AULAs; toda AULA depende de uma OFERTA para ser identificada.
 
-- **refere_se_a**
-  - Entidades: TURMA (1) — MATRICULA (N)
+- **possui_avaliacao**
+  - Entidades: OFERTA (1) — AVALIACAO (N)
   - Cardinalidade: 1:N
-  - Participação: MATRICULA total; TURMA parcial
-  - Leitura: toda MATRICULA se refere a uma TURMA; uma TURMA pode ter várias MATRICULAs.
+  - Participação: AVALIACAO total; OFERTA parcial
+  - Leitura: uma OFERTA possui várias AVALIACOES; toda AVALIACAO pertence a uma OFERTA.
 
-- **justifica_evasao**
-  - Entidades: MOTIVO_EVASAO (1) — MATRICULA (N)
+- **frequenta**
+  - Entidades: ALUNO (N) — AULA (M)
+  - Cardinalidade: N:M
+  - Participação: parcial em ambos
+  - Atributos: presente, justificativa
+  - Leitura: um ALUNO frequenta várias AULAs; uma AULA é frequentada por vários ALUNOs.
+
+- **é_avaliado_em**
+  - Entidades: ALUNO (N) — AVALIACAO (M)
+  - Cardinalidade: N:M
+  - Participação: parcial em ambos
+  - Atributos: nota, entregue
+  - Leitura: um ALUNO é avaliado em várias AVALIACOES; uma AVALIACAO avalia vários ALUNOs.
+
+---
+
+## D — Risco e ação
+
+### Entidades
+
+- **ALERTA_RISCO** (data, nivel, status)
+- **FATOR_RISCO** (sem atributos)
+- **INTERVENCAO** (data, tipo, responsavel_registro, resultado)
+- Entidades de outros módulos usadas aqui: ALUNO (A), PROFESSOR (A), GESTOR (A)
+
+### Relacionamentos
+
+- **recebe**
+  - Entidades: ALUNO (1) — ALERTA_RISCO (N)
   - Cardinalidade: 1:N
   - Participação: parcial em ambos
-  - Leitura: um MOTIVO_EVASAO pode justificar várias MATRICULAs.
+  - Leitura: um ALUNO recebe vários ALERTAS_RISCO.
 
-- **tem_oferta**
-  - Entidades: TURMA (1) — OFERTA (N)
+- **originado_por**
+  - Entidades: FATOR_RISCO (1) — ALERTA_RISCO (N)
   - Cardinalidade: 1:N
-  - Participação: OFERTA total; TURMA parcial
-  - Leitura: uma TURMA tem várias OFERTAs; toda OFERTA pertence a uma TURMA.
+  - Participação: ALERTA_RISCO total; FATOR_RISCO parcial
+  - Leitura: todo ALERTA_RISCO é originado por um FATOR_RISCO; um FATOR_RISCO pode originar vários ALERTAS_RISCO.
 
-- **é_ofertada**
-  - Entidades: DISCIPLINA (1) — OFERTA (N)
+- **gera**
+  - Entidades: ALERTA_RISCO (1) — INTERVENCAO (N)
   - Cardinalidade: 1:N
-  - Participação: OFERTA total; DISCIPLINA parcial
-  - Leitura: uma DISCIPLINA é ofertada em várias OFERTAs; toda OFERTA é de uma DISCIPLINA.
+  - Participação: INTERVENCAO total; ALERTA_RISCO parcial
+  - Leitura: um ALERTA_RISCO gera várias INTERVENCOES; toda INTERVENCAO é gerada por um ALERTA_RISCO.
 
-- **leciona**
-  - Entidades: PROFESSOR (1) — OFERTA (N)
+- **registra**
+  - Entidades: PROFESSOR (1) ou GESTOR (1) — INTERVENCAO (N)
   - Cardinalidade: 1:N
-  - Participação: OFERTA total; PROFESSOR parcial
-  - Leitura: um PROFESSOR leciona várias OFERTAs; toda OFERTA é lecionada por um PROFESSOR
+  - Participação: parcial
+  - Restrição: a INTERVENCAO é registrada por PROFESSOR **ou** GESTOR (RN13).
+  - Leitura: um PROFESSOR ou um GESTOR registra várias INTERVENCOES.
 
 ## 3. DER
 
 **Responsável:** Gledson Do Nascimento Silva
 
+**Diagrama Entidade-Relacionamento (DER)**  
+**Notação:** Chen
 **Diagrama Entidade-Relacionamento (DER)**  
 **Notação:** Chen
 
@@ -331,6 +371,8 @@ A especialização apresenta **USUARIO** como supertipo e **ESTUDANTE**, **PROFE
 ## 4. Observação
 
 Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), contemplando as entidades, seus atributos, a especialização ISA e os relacionamentos com suas respectivas cardinalidades.
+
+---
 
 ## 4. Esquema Relacional
 
