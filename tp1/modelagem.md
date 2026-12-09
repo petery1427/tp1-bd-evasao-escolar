@@ -179,16 +179,235 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 ## 2. MER
 
-> **Integração e conferência MER↔DER:** [nome] 
+**Responsável:** Gledson Do Nascimento Silva
 
+# MER — Educação: Evasão Escolar
 
+## 1. Apresentação do Modelo
+
+O Modelo Entidade-Relacionamento (MER) de Educação: Evasão Escolar representa conceitualmente as informações do sistema, identificando suas entidades, atributos, especialização e relacionamentos.
+
+O modelo é composto por 11 entidades, uma especialização ISA e 13 relacionamentos.
+
+---
+
+## 2. Estrutura das Entidades
+
+O modelo contempla as seguintes entidades:
+
+### 2.1. USUARIO
+Representa a entidade principal da especialização.
+
+**Atributos:**
+- `id_usuario` — Chave primária
+- `nome`
+- `email`
+- `senha`
+
+### 2.2. ESTUDANTE
+
+**Atributos:**
+- `matricula`
+- `data_nascimento`
+
+### 2.3. PROFESSOR
+
+**Atributos:**
+- `especialidade`
+
+### 2.4. GESTOR
+
+**Atributos:**
+- `cargo`
+
+### 2.5. PARTICIPACAO
+
+**Atributos:**
+- `id_participacao` — Chave primária
+- `descricao_atividade`
+- `data`
+- `situacao_participacao`
+
+### 2.6. ALERTA_RISCO
+
+**Atributos:**
+- `id_alerta` — Chave primária
+- `status`
+- `motivo`
+- `data`
+- `nivel_risco`
+
+### 2.7. ACAO_PREVENTIVA
+
+**Atributos:**
+- `id_acao` — Chave primária
+- `resultado`
+- `data`
+- `descricao`
+
+### 2.8. TURMA
+
+**Atributos:**
+- `id_turma` — Chave primária
+- `nome`
+- `ano_letivo`
+
+### 2.9. DISCIPLINA
+
+**Atributos:**
+- `id_disciplina` — Chave primária
+- `carga_horaria`
+- `nome`
+
+### 2.10. AVALIACAO
+
+**Atributos:**
+- `id_avaliacao` — Chave primária
+- `tipo`
+- `titulo`
+- `data`
+
+### 2.11. FREQUENCIA
+
+**Atributos:**
+- `id_frequencia` — Chave primária
+- `situacao`
+- `data`
+
+---
+
+## 3. Especialização das Entidades
+
+O modelo apresenta uma especialização ISA.
+
+A entidade **USUARIO** é definida como supertipo, enquanto **ESTUDANTE**, **PROFESSOR** e **GESTOR** são definidos como subtipos.
+
+A estrutura apresenta as seguintes cardinalidades:
+
+- USUARIO: `(1,1)`
+- ESTUDANTE: `(0,1)`
+- PROFESSOR: `(0,1)`
+- GESTOR: `(0,1)`
+
+---
+
+## 4. Estrutura dos Relacionamentos
+
+As entidades estabelecem os seguintes relacionamentos:
+
+### 4.1. Relacionamentos envolvendo USUARIO
+- **responsavel:** USUARIO `(0..*)` — ACAO_PREVENTIVA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.2. Relacionamentos envolvendo ESTUDANTE
+- **possui:** ESTUDANTE `(0..*)` — PARTICIPACAO `(1..1)`. Cardinalidade `1:N`.
+- **recebe:** ESTUDANTE `(0..*)` — ALERTA_RISCO `(1..1)`. Cardinalidade `1:N`.
+- **participa:** ESTUDANTE `(0..*)` — TURMA `(0..*)`. Cardinalidade `N:M`.
+- **cursa:** ESTUDANTE `(0..*)` — DISCIPLINA `(0..*)`. Cardinalidade `N:M`.
+- **realiza:** ESTUDANTE `(0..*)` — AVALIACAO `(0..*)`. Cardinalidade `N:M`.
+- **possui:** ESTUDANTE `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.3. Relacionamentos envolvendo PROFESSOR
+- **elabora:** PROFESSOR `(0..*)` — AVALIACAO `(1..1)`. Cardinalidade `1:N`.
+- **registra:** PROFESSOR `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.4. Relacionamentos envolvendo DISCIPLINA
+- **possui:** DISCIPLINA `(0..*)` — AVALIACAO `(1..1)`. Cardinalidade `1:N`.
+- **contextualiza:** DISCIPLINA `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.5. Relacionamentos envolvendo TURMA
+- **contextualiza:** TURMA `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.6. Relacionamento envolvendo ALERTA_RISCO
+- **origina:** ALERTA_RISCO `(0..*)` — ACAO_PREVENTIVA `(1..1)`. Cardinalidade `1:N`.
+
+---
+
+## 5. Composição do Modelo
+
+O modelo conceitual é constituído pelos seguintes elementos:
+
+| Elemento | Quantidade |
+|---|---:|
+| Entidades | 11 |
+| Especialização ISA | 1 |
+| Subtipos | 3 |
+| Relacionamentos | 13 |
+
+---
+
+**Documento:** Modelo Entidade-Relacionamento (MER) — Educação: Evasão Escolar.
 ---
 
 ## 3. DER
 
-**Responsável:** [nome]
+**Responsável:** Gledson Do Nascimento Silva
+
+**Diagrama Entidade-Relacionamento (DER)**  
+**Notação:** Chen
 
 ---
+
+## Representação Gráfica
+
+![DER de Evasão Escolar](DER_Evasao_Escolar.png)
+
+---
+
+## 1. Entidades e Atributos
+
+| Entidade | Atributos |
+|---|---|
+| **USUARIO** | `id_usuario` (chave primária), `nome`, `email`, `senha` |
+| **ESTUDANTE** | `matricula`, `data_nascimento` |
+| **PROFESSOR** | `especialidade` |
+| **GESTOR** | `cargo` |
+| **PARTICIPACAO** | `id_participacao` (chave primária), `descricao_atividade`, `data`, `situacao_participacao` |
+| **ALERTA_RISCO** | `id_alerta` (chave primária), `status`, `motivo`, `data`, `nivel_risco` |
+| **ACAO_PREVENTIVA** | `id_acao` (chave primária), `resultado`, `data`, `descricao` |
+| **TURMA** | `id_turma` (chave primária), `nome`, `ano_letivo` |
+| **DISCIPLINA** | `id_disciplina` (chave primária), `carga_horaria`, `nome` |
+| **AVALIACAO** | `id_avaliacao` (chave primária), `tipo`, `titulo`, `data` |
+| **FREQUENCIA** | `id_frequencia` (chave primária), `situacao`, `data` |
+
+---
+
+## 2. Especialização (ISA)
+
+A especialização apresenta **USUARIO** como supertipo e **ESTUDANTE**, **PROFESSOR** e **GESTOR** como subtipos.
+
+| Classificação | Entidade | Cardinalidade |
+|---|---|---|
+| Supertipo | **USUARIO** | `(1,1)` |
+| Subtipo | **ESTUDANTE** | `(0,1)` |
+| Subtipo | **PROFESSOR** | `(0,1)` |
+| Subtipo | **GESTOR** | `(0,1)` |
+
+---
+
+## 3. Relacionamentos e Cardinalidades
+
+| Relacionamento | Entidade de origem | Entidade de destino | Cardinalidade |
+|---|---|---|---|
+| **responsavel** | USUARIO `(0..*)` | ACAO_PREVENTIVA `(1..1)` | `1:N` |
+| **possui** | ESTUDANTE `(0..*)` | PARTICIPACAO `(1..1)` | `1:N` |
+| **recebe** | ESTUDANTE `(0..*)` | ALERTA_RISCO `(1..1)` | `1:N` |
+| **participa** | ESTUDANTE `(0..*)` | TURMA `(0..*)` | `N:M` |
+| **cursa** | ESTUDANTE `(0..*)` | DISCIPLINA `(0..*)` | `N:M` |
+| **realiza** | ESTUDANTE `(0..*)` | AVALIACAO `(0..*)` | `N:M` |
+| **possui** | ESTUDANTE `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **elabora** | PROFESSOR `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
+| **registra** | PROFESSOR `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **possui** | DISCIPLINA `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
+| **contextualiza** | DISCIPLINA `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **contextualiza** | TURMA `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **origina** | ALERTA_RISCO `(0..*)` | ACAO_PREVENTIVA `(1..1)` | `1:N` |
+
+---
+
+## 4. Observação
+
+Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), contemplando as entidades, seus atributos, a especialização ISA e os relacionamentos com suas respectivas cardinalidades.
+
 
 ## 4. Esquema Relacional
 
