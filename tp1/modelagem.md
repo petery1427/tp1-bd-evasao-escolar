@@ -350,7 +350,7 @@ O modelo conceitual é constituído pelos seguintes elementos:
 
 ## Representação Gráfica
 
-![DER de Evasão Escolar](../DER_Evasao_Escolar.png)
+![DER de Evasão Escolar]
 
 ---
 
