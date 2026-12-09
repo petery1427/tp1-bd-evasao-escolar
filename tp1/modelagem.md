@@ -446,19 +446,39 @@ Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer pouca
 
 ### Amostra de Dados
 
-#### Tabela TURMA
+## Amostra de Dados
+
+### 1. Tabela TURMA (1 tupla)
 
 | id_turma (PK) | ano_letivo |
 |---|---|
-| T001 | 2026 |
+| 1 | 2026 |
 
-#### Tabela ALERTA_RISCO
+### 2. Tabela OFERTA (1 tupla)
 
-| id_alerta (PK) | cpf_aluno (FK) | id_fator (FK) | data | nivel | status |
-|---|---|---|---|---|---|
-| A001 | 12345678900 | F001 | 2026-03-15 | Alto | Em acompanhamento |
-| A002 | 98765432100 | F002 | 2026-04-10 | Médio | Pendente |
+| id_oferta (PK) | id_turma (FK) | id_disciplina (FK) | id_professor (FK) |
+|---|---|---|---|
+| 1 | 1 | 1 | 2 |
 
+### 3. Tabela MATRICULA (1 tupla)
+
+| id_matricula (PK) | id_aluno (FK) | id_turma (FK) | situacao |
+|---|---|---|---|
+| 1 | 1 | 1 | ativa |
+
+### 4. Tabela FATOR_RISCO (1 tupla)
+
+| id_fator_risco (PK) | nome | descricao |
+|---|---|---|
+| 1 | frequencia_baixa | Muitas faltas nas aulas |
+
+### 5. Tabela ALERTA_RISCO (1 tupla)
+
+| id_alerta_risco (PK) | id_aluno (FK) | id_fator_risco (FK) | nivel | status |
+|---|---|---|---|---|
+| 1 | 1 | 1 | alto | aberto |
+
+**Observação:** Os dados são fictícios e os identificadores utilizados nas chaves estrangeiras devem corresponder aos registros existentes nas respectivas tabelas.
 
 ## 7. Consultas em Linguagem Natural
 
