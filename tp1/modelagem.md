@@ -444,7 +444,7 @@ Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer pouca
 |1           |2024001    |2008-03-15       |
 |2           |2024002    |2007-11-15       |
 
----### Amostra de Dados
+### Amostra de Dados
 
 #### Tabela TURMA
 
