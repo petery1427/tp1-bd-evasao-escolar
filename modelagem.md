@@ -211,53 +211,163 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 ## 2. MER
 
-> **Integração e conferência MER↔DER:** [nome] · **Cada módulo é escrito pelo seu responsável.**
+**Responsável:** Gledson Do Nascimento Silva
 
-<!-- Para cada entidade, copie o bloco de modelo abaixo. Para cada relacionamento, uma linha na tabela de relacionamentos do módulo. -->
+# MER — Educação: Evasão Escolar
 
-### 2.1 Módulo A — Pessoas
+## 1. Apresentação do Modelo
 
-**Responsável:** [nome]
+O Modelo Entidade-Relacionamento (MER) de Educação: Evasão Escolar representa conceitualmente as informações do sistema, identificando suas entidades, atributos, especialização e relacionamentos.
 
-#### Entidade `NOME_DA_ENTIDADE`
+O modelo é composto por 11 entidades, uma especialização ISA e 13 relacionamentos.
 
-| Atributo | Tipo | Chave | Obrigatório | Descrição |
-|---|---|---|---|---|
-| id_exemplo | inteiro | PK | sim | Identificador |
-| ... | ... | ... | ... | ... |
+---
 
-**Relacionamentos do módulo**
+## 2. Estrutura das Entidades
 
-| Relacionamento | Entidades | Cardinalidade | Atributos | Regra de negócio |
-|---|---|---|---|---|
-| ... | ... | ... | ... | RNxx |
+O modelo contempla as seguintes entidades:
 
-<!-- fim do módulo A -->
+### 2.1. USUARIO
+Representa a entidade principal da especialização.
 
-### 2.2 Módulo B — Estrutura acadêmica
+**Atributos:**
+- `id_usuario` — Chave primária
+- `nome`
+- `email`
+- `senha`
 
-**Responsável:** [nome]
+### 2.2. ESTUDANTE
 
-<!-- Entidades: TURMA, DISCIPLINA, OFERTA, MATRICULA -->
+**Atributos:**
+- `matricula`
+- `data_nascimento`
 
-<!-- fim do módulo B -->
+### 2.3. PROFESSOR
 
-### 2.3 Módulo C — Frequência e desempenho
+**Atributos:**
+- `especialidade`
 
-**Responsável:** [nome]
+### 2.4. GESTOR
 
-<!-- Entidades: AULA (fraca), AVALIACAO; relacionamentos N:M: FREQUENCIA, NOTA -->
+**Atributos:**
+- `cargo`
 
-<!-- fim do módulo C -->
+### 2.5. PARTICIPACAO
 
-### 2.4 Módulo D — Risco e ação
+**Atributos:**
+- `id_participacao` — Chave primária
+- `descricao_atividade`
+- `data`
+- `situacao_participacao`
 
-**Responsável:** [nome]
+### 2.6. ALERTA_RISCO
 
-<!-- Entidades: FATOR_RISCO, ALERTA_RISCO, INTERVENCAO, MOTIVO_EVASAO -->
+**Atributos:**
+- `id_alerta` — Chave primária
+- `status`
+- `motivo`
+- `data`
+- `nivel_risco`
 
-<!-- fim do módulo D -->
+### 2.7. ACAO_PREVENTIVA
 
+**Atributos:**
+- `id_acao` — Chave primária
+- `resultado`
+- `data`
+- `descricao`
+
+### 2.8. TURMA
+
+**Atributos:**
+- `id_turma` — Chave primária
+- `nome`
+- `ano_letivo`
+
+### 2.9. DISCIPLINA
+
+**Atributos:**
+- `id_disciplina` — Chave primária
+- `carga_horaria`
+- `nome`
+
+### 2.10. AVALIACAO
+
+**Atributos:**
+- `id_avaliacao` — Chave primária
+- `tipo`
+- `titulo`
+- `data`
+
+### 2.11. FREQUENCIA
+
+**Atributos:**
+- `id_frequencia` — Chave primária
+- `situacao`
+- `data`
+
+---
+
+## 3. Especialização das Entidades
+
+O modelo apresenta uma especialização ISA.
+
+A entidade **USUARIO** é definida como supertipo, enquanto **ESTUDANTE**, **PROFESSOR** e **GESTOR** são definidos como subtipos.
+
+A estrutura apresenta as seguintes cardinalidades:
+
+- USUARIO: `(1,1)`
+- ESTUDANTE: `(0,1)`
+- PROFESSOR: `(0,1)`
+- GESTOR: `(0,1)`
+
+---
+
+## 4. Estrutura dos Relacionamentos
+
+As entidades estabelecem os seguintes relacionamentos:
+
+### 4.1. Relacionamentos envolvendo USUARIO
+- **responsavel:** USUARIO `(0..*)` — ACAO_PREVENTIVA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.2. Relacionamentos envolvendo ESTUDANTE
+- **possui:** ESTUDANTE `(0..*)` — PARTICIPACAO `(1..1)`. Cardinalidade `1:N`.
+- **recebe:** ESTUDANTE `(0..*)` — ALERTA_RISCO `(1..1)`. Cardinalidade `1:N`.
+- **participa:** ESTUDANTE `(0..*)` — TURMA `(0..*)`. Cardinalidade `N:M`.
+- **cursa:** ESTUDANTE `(0..*)` — DISCIPLINA `(0..*)`. Cardinalidade `N:M`.
+- **realiza:** ESTUDANTE `(0..*)` — AVALIACAO `(0..*)`. Cardinalidade `N:M`.
+- **possui:** ESTUDANTE `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.3. Relacionamentos envolvendo PROFESSOR
+- **elabora:** PROFESSOR `(0..*)` — AVALIACAO `(1..1)`. Cardinalidade `1:N`.
+- **registra:** PROFESSOR `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.4. Relacionamentos envolvendo DISCIPLINA
+- **possui:** DISCIPLINA `(0..*)` — AVALIACAO `(1..1)`. Cardinalidade `1:N`.
+- **contextualiza:** DISCIPLINA `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.5. Relacionamentos envolvendo TURMA
+- **contextualiza:** TURMA `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
+
+### 4.6. Relacionamento envolvendo ALERTA_RISCO
+- **origina:** ALERTA_RISCO `(0..*)` — ACAO_PREVENTIVA `(1..1)`. Cardinalidade `1:N`.
+
+---
+
+## 5. Composição do Modelo
+
+O modelo conceitual é constituído pelos seguintes elementos:
+
+| Elemento | Quantidade |
+|---|---:|
+| Entidades | 11 |
+| Especialização ISA | 1 |
+| Subtipos | 3 |
+| Relacionamentos | 13 |
+
+---
+
+**Documento:** Modelo Entidade-Relacionamento (MER) — Educação: Evasão Escolar.
 ---
 
 ## 3. DER
