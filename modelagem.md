@@ -262,16 +262,67 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 ## 3. DER
 
-**Responsável:** [nome]
+**Responsável:** Gledson Do Nascimento Silva
 
-**Notação:** [Chen ou Crow's Foot] · **Ferramenta:** [draw.io, BrModelo...]
-
-<!-- Quando a imagem estiver pronta, salve em tp1/img/der.png e descomente a linha abaixo. -->
-<!-- ![DER do sistema de prevenção à evasão escolar](img/der.png) -->
-
-**Conferência MER↔DER:** [descrever como foi feita; nenhum elemento pode aparecer só em um dos dois]
+**Diagrama Entidade-Relacionamento (DER)**  
+**Notação:** Chen
 
 ---
+
+## 1. Entidades e Atributos
+
+| Entidade | Atributos |
+|---|---|
+| **USUARIO** | `id_usuario` (chave primária), `nome`, `email`, `senha` |
+| **ESTUDANTE** | `matricula`, `data_nascimento` |
+| **PROFESSOR** | `especialidade` |
+| **GESTOR** | `cargo` |
+| **PARTICIPACAO** | `id_participacao` (chave primária), `descricao_atividade`, `data`, `situacao_participacao` |
+| **ALERTA_RISCO** | `id_alerta` (chave primária), `status`, `motivo`, `data`, `nivel_risco` |
+| **ACAO_PREVENTIVA** | `id_acao` (chave primária), `resultado`, `data`, `descricao` |
+| **TURMA** | `id_turma` (chave primária), `nome`, `ano_letivo` |
+| **DISCIPLINA** | `id_disciplina` (chave primária), `carga_horaria`, `nome` |
+| **AVALIACAO** | `id_avaliacao` (chave primária), `tipo`, `titulo`, `data` |
+| **FREQUENCIA** | `id_frequencia` (chave primária), `situacao`, `data` |
+
+---
+
+## 2. Especialização (ISA)
+
+A especialização apresenta **USUARIO** como supertipo e **ESTUDANTE**, **PROFESSOR** e **GESTOR** como subtipos.
+
+| Classificação | Entidade | Cardinalidade |
+|---|---|---|
+| Supertipo | **USUARIO** | `(1,1)` |
+| Subtipo | **ESTUDANTE** | `(0,1)` |
+| Subtipo | **PROFESSOR** | `(0,1)` |
+| Subtipo | **GESTOR** | `(0,1)` |
+
+---
+
+## 3. Relacionamentos e Cardinalidades
+
+| Relacionamento | Entidade de origem | Entidade de destino | Cardinalidade |
+|---|---|---|---|
+| **responsavel** | USUARIO `(0..*)` | ACAO_PREVENTIVA `(1..1)` | `1:N` |
+| **possui** | ESTUDANTE `(0..*)` | PARTICIPACAO `(1..1)` | `1:N` |
+| **recebe** | ESTUDANTE `(0..*)` | ALERTA_RISCO `(1..1)` | `1:N` |
+| **participa** | ESTUDANTE `(0..*)` | TURMA `(0..*)` | `N:M` |
+| **cursa** | ESTUDANTE `(0..*)` | DISCIPLINA `(0..*)` | `N:M` |
+| **realiza** | ESTUDANTE `(0..*)` | AVALIACAO `(0..*)` | `N:M` |
+| **possui** | ESTUDANTE `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **elabora** | PROFESSOR `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
+| **registra** | PROFESSOR `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **possui** | DISCIPLINA `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
+| **contextualiza** | DISCIPLINA `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **contextualiza** | TURMA `(0..*)` | FREQUENCIA `(1..1)` | `1:N` |
+| **origina** | ALERTA_RISCO `(0..*)` | ACAO_PREVENTIVA `(1..1)` | `1:N` |
+
+---
+
+## 4. Observação
+
+Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), contemplando as entidades, seus atributos, a especialização ISA e os relacionamentos com suas respectivas cardinalidades.
 
 ## 4. Esquema Relacional
 
