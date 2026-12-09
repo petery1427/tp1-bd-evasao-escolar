@@ -95,7 +95,7 @@ Este trabalho propõe o projeto de um banco de dados que **centralize frequênci
 | RN08 | A frequência é registrada por aluno e por aula, com no máximo um registro por par aluno/aula. Só é registrada frequência de aluno com matrícula na turma da oferta da aula. |
 | RN09 | Quando a frequência de um aluno ficar abaixo de 75% das aulas em um período, o sistema gera um alerta de risco com o fator "frequência baixa". (A Lei de Diretrizes e Bases, Lei nº 9.394/1996, art. 24, VI, exige frequência mínima de 75% do total de horas letivas para aprovação.) |
 | RN10 | Toda avaliação ou atividade pertence a uma oferta e a um período letivo. A nota de um aluno em uma avaliação deve estar entre 0 e o valor máximo da avaliação, com no máximo uma nota por par aluno/avaliação. |
-| RN11 | Quando o desempenho de um aluno cair em relação ao período anterior conforme o critério `[DEFINIR: ex.: queda de X pontos na média de uma disciplina entre dois períodos]`, o sistema gera um alerta de risco com o fator "queda de desempenho". |
+| RN11 |Quando a média de um aluno em uma disciplina cair 2,0 pontos ou mais em relação ao período letivo anterior (ou ficar abaixo de 6,0), o sistema gera um alerta de risco com o fator 'queda de desempenho'|
 | RN12 | Todo alerta de risco pertence a um aluno, possui um fator de risco, uma data, um nível (baixo, médio ou alto) e um status (aberto, em acompanhamento ou resolvido). |
 | RN13 | Toda intervenção está ligada a um único alerta e é registrada por um professor ou gestor. Um alerta pode ter várias intervenções. |
 
