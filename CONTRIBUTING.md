@@ -12,5 +12,5 @@
 | 3. DER | Gledson Do Nascimento Silva |
 | 4. Esquema Relacional | Pedro Igor Medeiros Cunha |
 | 5. Normalização | João Gabriel de Alencar Fonseca |
-| 6. Amostra de Dados | Danilo Nunes Santos | Maria Jaqueline Germano Pinheiro |
+| 6. Amostra de Dados | Danilo Nunes Santos & Maria Jaqueline Germano Pinheiro |
 | 7. Consultas | Danilo Nunes Santos
