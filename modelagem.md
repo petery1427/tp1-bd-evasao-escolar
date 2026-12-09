@@ -215,160 +215,146 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 
 # MER — Educação: Evasão Escolar
 
-## 1. Apresentação do Modelo
+```mermaid
+erDiagram
+    %% Generalização ISA (total e sobreposta)
+    PESSOA ||--o| RESPONSAVEL : "ISA"
+    PESSOA ||--o| ALUNO : "ISA"
+    PESSOA ||--o| PROFESSOR : "ISA"
+    PESSOA ||--o| GESTOR : "ISA"
 
-O Modelo Entidade-Relacionamento (MER) de Educação: Evasão Escolar representa conceitualmente as informações do sistema, identificando suas entidades, atributos, especialização e relacionamentos.
+    %% responde_por (RESPONSAVEL M : N ALUNO)
+    RESPONSAVEL ||..o{ responde_por : "responde_por"
+    ALUNO ||..|{ responde_por : "responde_por"
 
-O modelo é composto por 11 entidades, uma especialização ISA e 13 relacionamentos.
+    %% faz
+    ALUNO ||..o{ MATRICULA : "faz"
 
----
+    %% frequenta (ALUNO N : M AULA)
+    ALUNO ||..o{ frequenta : "frequenta"
+    AULA ||..o{ frequenta : "frequenta"
 
-## 2. Estrutura das Entidades
+    %% é_avaliado_em (ALUNO N : M AVALIACAO)
+    ALUNO ||..o{ "é_avaliado_em" : "é_avaliado_em"
+    AVALIACAO ||..o{ "é_avaliado_em" : "é_avaliado_em"
 
-O modelo contempla as seguintes entidades:
+    %% recebe
+    ALUNO |o..o{ ALERTA_RISCO : "recebe"
 
-### 2.1. USUARIO
-Representa a entidade principal da especialização.
+    %% refere_se_a
+    TURMA ||..o{ MATRICULA : "refere_se_a"
 
-**Atributos:**
-- `id_usuario` — Chave primária
-- `nome`
-- `email`
-- `senha`
+    %% justifica_evasao
+    MOTIVO_EVASAO |o..o{ MATRICULA : "justifica_evasao"
 
-### 2.2. ESTUDANTE
+    %% tem_oferta
+    TURMA ||..o{ OFERTA : "tem_oferta"
 
-**Atributos:**
-- `matricula`
-- `data_nascimento`
+    %% é_ofertada
+    DISCIPLINA ||..o{ OFERTA : "é_ofertada"
 
-### 2.3. PROFESSOR
+    %% possui_aula (relacionamento identificador de entidade fraca)
+    OFERTA ||--o{ AULA : "possui_aula"
 
-**Atributos:**
-- `especialidade`
+    %% possui_avaliacao
+    OFERTA ||..o{ AVALIACAO : "possui_avaliacao"
 
-### 2.4. GESTOR
+    %% leciona
+    PROFESSOR ||..o{ OFERTA : "leciona"
 
-**Atributos:**
-- `cargo`
+    %% registra (PROFESSOR ou GESTOR - RN13)
+    PROFESSOR |o..o{ INTERVENCAO : "registra"
+    GESTOR |o..o{ INTERVENCAO : "registra"
 
-### 2.5. PARTICIPACAO
+    %% gera
+    ALERTA_RISCO ||..o{ INTERVENCAO : "gera"
 
-**Atributos:**
-- `id_participacao` — Chave primária
-- `descricao_atividade`
-- `data`
-- `situacao_participacao`
+    %% originado_por
+    FATOR_RISCO ||..o{ ALERTA_RISCO : "originado_por"
 
-### 2.6. ALERTA_RISCO
+    PESSOA {
+        atributo CPF PK
+        atributo nome
+        atributo contato
+        atributo data_nascimento
+    }
 
-**Atributos:**
-- `id_alerta` — Chave primária
-- `status`
-- `motivo`
-- `data`
-- `nivel_risco`
+    RESPONSAVEL {
+        atributo CPF PK, FK
+    }
 
-### 2.7. ACAO_PREVENTIVA
+    ALUNO {
+        atributo CPF PK, FK
+    }
 
-**Atributos:**
-- `id_acao` — Chave primária
-- `resultado`
-- `data`
-- `descricao`
+    PROFESSOR {
+        atributo CPF PK, FK
+    }
 
-### 2.8. TURMA
+    GESTOR {
+        atributo CPF PK, FK
+    }
 
-**Atributos:**
-- `id_turma` — Chave primária
-- `nome`
-- `ano_letivo`
+    responde_por {
+        atributo CPF_responsavel PK, FK
+        atributo CPF_aluno PK, FK
+        atributo responsavel_principal
+        atributo parentesco
+    }
 
-### 2.9. DISCIPLINA
+    MATRICULA {
+        atributo CPF_aluno FK
+        atributo data_matricula
+        atributo situacao
+        atributo data_saida
+    }
 
-**Atributos:**
-- `id_disciplina` — Chave primária
-- `carga_horaria`
-- `nome`
+    frequenta {
+        atributo CPF_aluno FK
+        atributo presente
+        atributo justificativa
+    }
 
-### 2.10. AVALIACAO
+    "é_avaliado_em" {
+        atributo CPF_aluno FK
+        atributo nota
+        atributo entregue
+    }
 
-**Atributos:**
-- `id_avaliacao` — Chave primária
-- `tipo`
-- `titulo`
-- `data`
+    AULA {
+        atributo numero_sequencial PK "chave parcial (entidade fraca)"
+        atributo data
+        atributo conteudo
+    }
 
-### 2.11. FREQUENCIA
+    AVALIACAO {
+        atributo tipo
+        atributo periodo_letivo
+        atributo data
+        atributo valor_maximo
+    }
 
-**Atributos:**
-- `id_frequencia` — Chave primária
-- `situacao`
-- `data`
+    TURMA {
+        atributo ano_letivo
+    }
 
----
+    DISCIPLINA {
+        atributo componente_curricular
+    }
 
-## 3. Especialização das Entidades
+    INTERVENCAO {
+        atributo data
+        atributo tipo
+        atributo responsavel_registro
+        atributo resultado
+    }
 
-O modelo apresenta uma especialização ISA.
-
-A entidade **USUARIO** é definida como supertipo, enquanto **ESTUDANTE**, **PROFESSOR** e **GESTOR** são definidos como subtipos.
-
-A estrutura apresenta as seguintes cardinalidades:
-
-- USUARIO: `(1,1)`
-- ESTUDANTE: `(0,1)`
-- PROFESSOR: `(0,1)`
-- GESTOR: `(0,1)`
-
----
-
-## 4. Estrutura dos Relacionamentos
-
-As entidades estabelecem os seguintes relacionamentos:
-
-### 4.1. Relacionamentos envolvendo USUARIO
-- **responsavel:** USUARIO `(0..*)` — ACAO_PREVENTIVA `(1..1)`. Cardinalidade `1:N`.
-
-### 4.2. Relacionamentos envolvendo ESTUDANTE
-- **possui:** ESTUDANTE `(0..*)` — PARTICIPACAO `(1..1)`. Cardinalidade `1:N`.
-- **recebe:** ESTUDANTE `(0..*)` — ALERTA_RISCO `(1..1)`. Cardinalidade `1:N`.
-- **participa:** ESTUDANTE `(0..*)` — TURMA `(0..*)`. Cardinalidade `N:M`.
-- **cursa:** ESTUDANTE `(0..*)` — DISCIPLINA `(0..*)`. Cardinalidade `N:M`.
-- **realiza:** ESTUDANTE `(0..*)` — AVALIACAO `(0..*)`. Cardinalidade `N:M`.
-- **possui:** ESTUDANTE `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
-
-### 4.3. Relacionamentos envolvendo PROFESSOR
-- **elabora:** PROFESSOR `(0..*)` — AVALIACAO `(1..1)`. Cardinalidade `1:N`.
-- **registra:** PROFESSOR `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
-
-### 4.4. Relacionamentos envolvendo DISCIPLINA
-- **possui:** DISCIPLINA `(0..*)` — AVALIACAO `(1..1)`. Cardinalidade `1:N`.
-- **contextualiza:** DISCIPLINA `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
-
-### 4.5. Relacionamentos envolvendo TURMA
-- **contextualiza:** TURMA `(0..*)` — FREQUENCIA `(1..1)`. Cardinalidade `1:N`.
-
-### 4.6. Relacionamento envolvendo ALERTA_RISCO
-- **origina:** ALERTA_RISCO `(0..*)` — ACAO_PREVENTIVA `(1..1)`. Cardinalidade `1:N`.
-
----
-
-## 5. Composição do Modelo
-
-O modelo conceitual é constituído pelos seguintes elementos:
-
-| Elemento | Quantidade |
-|---|---:|
-| Entidades | 11 |
-| Especialização ISA | 1 |
-| Subtipos | 3 |
-| Relacionamentos | 13 |
-
----
-
-**Documento:** Modelo Entidade-Relacionamento (MER) — Educação: Evasão Escolar.
----
+    ALERTA_RISCO {
+        atributo data
+        atributo nivel
+        atributo status
+    }
+```
 
 ## 3. DER
 
