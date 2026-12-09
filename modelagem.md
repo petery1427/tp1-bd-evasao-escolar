@@ -321,14 +321,14 @@ Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escol
 |---|---|
 | **PESSOA** | `CPF` (identificador), `nome`, `contato`, `data_nascimento` |
 | **RESPONSAVEL** | — (sem atributos próprios) |
-| **ALUNO** | — (sem atributos próprios) |
-| **PROFESSOR** | — (sem atributos próprios) |
-| **GESTOR** | — (sem atributos próprios) |
+| **ALUNO** | — (codigo_aluno (único)) |
+| **PROFESSOR** | — (formacao) |
+| **GESTOR** | — (cargo) |
 | **MATRICULA** | `data_matricula`, `situacao`, `data_saida` |
-| **TURMA** | `ano_letivo` |
-| **DISCIPLINA** | `componente_curricular` |
+| **TURMA** | `nome, ano_letivo` |
+| **DISCIPLINA** |`´nome` |
 | **OFERTA** | — (sem atributos próprios) |
-| **MOTIVO_EVASAO** | — (sem atributos próprios) |
+| **MOTIVO_EVASAO** | — (numero_sequencial´´)descricao |
 | **AULA** (entidade fraca) | `numero_sequencial` (chave parcial), `data`, `conteudo` |
 | **AVALIACAO** | `tipo`, `periodo_letivo`, `data`, `valor_maximo` |
 | **INTERVENCAO** | `data`, `tipo`, `responsavel_registro`, `resultado` |
