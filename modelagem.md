@@ -379,6 +379,12 @@ O modelo conceitual é constituído pelos seguintes elementos:
 
 ---
 
+## Representação Gráfica
+
+![Diagrama Entidade-Relacionamento — Educação: Evasão Escolar](imagens/DER_Evasao_Escolar.webp)
+
+---
+
 ## 1. Entidades e Atributos
 
 | Entidade | Atributos |
