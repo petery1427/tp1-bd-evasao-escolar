@@ -359,26 +359,28 @@ A especialização apresenta **PESSOA** como supertipo e **RESPONSAVEL**, **ALUN
 
 ---
 
-## 3. Relacionamentos e Cardinalidades
+### 3.3 Relacionamentos e Cardinalidades
 
-| Relacionamento | Entidade de origem | Entidade de destino | Cardinalidade |
+> **Nota sobre entidades associativas:** `MATRICULA` e `OFERTA` representam, respectivamente, os relacionamentos `N:M` entre `ALUNO`–`TURMA` e `TURMA`–`DISCIPLINA`–`PROFESSOR` descritos na Seção 1.7.2, materializados como entidades associativas no DER para permitir que outras entidades se relacionem com eles (`MOTIVO_EVASAO` com `MATRICULA`; `AULA` e `AVALIACAO` com `OFERTA`).
+
+| Relacionamento | Entidade A (participação) | Entidade B (participação) | Cardinalidade |
 |---|---|---|---|
-| **responde_por** | RESPONSAVEL `(0..*)` | ALUNO `(1..*)` | `N:M` |
-| **faz** | ALUNO `(0..*)` | MATRICULA `(1..1)` | `1:N` |
-| **refere_se_a** | TURMA `(0..*)` | MATRICULA `(1..1)` | `1:N` |
-| **justifica_evasao** | MOTIVO_EVASAO `(0..*)` | MATRICULA `(0..1)` | `1:N` |
-| **tem_oferta** | TURMA `(0..*)` | OFERTA `(1..1)` | `1:N` |
-| **é_ofertada** | DISCIPLINA `(0..*)` | OFERTA `(1..1)` | `1:N` |
-| **leciona** | PROFESSOR `(0..*)` | OFERTA `(1..1)` | `1:N` |
-| **possui_aula** (identificador) | OFERTA `(0..*)` | AULA `(1..1)` | `1:N` |
-| **possui_avaliacao** | OFERTA `(0..*)` | AVALIACAO `(1..1)` | `1:N` |
-| **frequenta** | ALUNO `(0..*)` | AULA `(0..*)` | `N:M` |
-| **é_avaliado_em** | ALUNO `(0..*)` | AVALIACAO `(0..*)` | `N:M` |
-| **recebe** | ALUNO `(0..*)` | ALERTA_RISCO `(0..1)` | `1:N` |
-| **originado_por** | FATOR_RISCO `(0..*)` | ALERTA_RISCO `(1..1)` | `1:N` |
-| **gera** | ALERTA_RISCO `(0..*)` | INTERVENCAO `(1..1)` | `1:N` |
-| **registra** | PROFESSOR `(0..*)` | INTERVENCAO `(0..1)` | `1:N` |
-| **registra** | GESTOR `(0..*)` | INTERVENCAO `(0..1)` | `1:N` |
+| **responde_por** | `RESPONSAVEL` `(0..*)` | `ALUNO` `(1..*)` | `N:M` |
+| **faz** | `ALUNO` `(0..*)` | `MATRICULA` `(1..1)` | `1:N` |
+| **refere_se_a** | `TURMA` `(0..*)` | `MATRICULA` `(1..1)` | `1:N` |
+| **justifica_evasao** | `MOTIVO_EVASAO` `(0..*)` | `MATRICULA` `(0..1)` | `1:N` |
+| **tem_oferta** | `TURMA` `(0..*)` | `OFERTA` `(1..1)` | `1:N` |
+| **e_ofertada** | `DISCIPLINA` `(0..*)` | `OFERTA` `(1..1)` | `1:N` |
+| **leciona** | `PROFESSOR` `(0..*)` | `OFERTA` `(1..1)` | `1:N` |
+| **possui_aula** *(identificador)* | `OFERTA` `(0..*)` | `AULA` `(1..1)` | `1:N` |
+| **possui_avaliacao** | `OFERTA` `(0..*)` | `AVALIACAO` `(1..1)` | `1:N` |
+| **frequenta** | `ALUNO` `(0..*)` | `AULA` `(0..*)` | `N:M` |
+| **e_avaliado_em** | `ALUNO` `(0..*)` | `AVALIACAO` `(0..*)` | `N:M` |
+| **recebe** | `ALUNO` `(0..*)` | `ALERTA_RISCO` `(1..1)` | `1:N` |
+| **originado_por** | `FATOR_RISCO` `(0..*)` | `ALERTA_RISCO` `(1..1)` | `1:N` |
+| **gera** | `ALERTA_RISCO` `(0..*)` | `INTERVENCAO` `(1..1)` | `1:N` |
+| **registra** *(arco exclusivo)* | `PROFESSOR` `(0..*)` | `INTERVENCAO` `(0..1)` | `1:N` |
+| **registra** *(arco exclusivo)* | `GESTOR` `(0..*)` | `INTERVENCAO` `(0..1)` | `1:N` |
 ---
 
 ## 4. Observação
