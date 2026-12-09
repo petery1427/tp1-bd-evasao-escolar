@@ -425,8 +425,23 @@ Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), 
 
 ## 6. Amostra de Dados
 
-**Responsável:** [nome]
+**Responsáveis:** Danilo Nunes Santos & Maria Jaqueline Germano Pinheiro
 
+Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer poucas tabelas em que se conectam, assim ficando mais simples de entender e explicar, sem fazer algo exorbitante.
+
+### USUARIO (3 TUPLAS)
+| id_usuario | nome        | email                 | senha  |
+|------------|-------------|-----------------------|--------|
+|1           |Lucas Almeida|lucas.almeida@email.com|hash_001|
+|2           |Beatriz Souza|beatriz.souza@email.com|hash_002|
+|3           |Pedro Lima   |pedro.lima@email.com   |hash_003|
+
+
+### ESTUDANTE (2 tuplas, reaproveitando o id de dois usuários)
+| id_usuario | matricula | data_nascimento |
+|------------|-----------|-----------------|
+|1           |2024001    |2008-03-15       |
+|2           |2024002    |2007-11-15       |
 
 ---
 
