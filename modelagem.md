@@ -162,29 +162,6 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 | ≥ 2 relacionamentos N:M | 5 (responde por, matricula-se, leciona, frequenta, é avaliado em) |
 | Entidade fraca **ou** hierarquia, com mapeamento justificado | Ambas: `AULA` (entidade fraca) e `PESSOA` e seus subtipos (hierarquia) |
 
-### 1.8 Rastreabilidade: regras de negócio no modelo
-
-| Regra | Onde aparece no modelo | Módulo |
-|---|---|---|
-| RN01 | Hierarquia `PESSOA`; `UNIQUE` em `cpf` | A |
-| RN02 | N:M `ALUNO`–`RESPONSAVEL`; participação total do aluno; atributo "responsável principal" | A |
-| RN03 | Restrição de unicidade em `MATRICULA` (aluno + ano letivo, para matrícula ativa) | B |
-| RN04 | `CHECK` em `MATRICULA.situacao` | B |
-| RN05 | `CHECK` em `MATRICULA` (data de saída e motivo obrigatórios se evadida) | B |
-| RN06 | `OFERTA` com `UNIQUE` (turma, disciplina) e FK para `PROFESSOR` | B |
-| RN07 | Entidade fraca `AULA` (chave parcial `nr_aula`, PK composta com a oferta) | C |
-| RN08 | PK composta em `FREQUENCIA` (aluno, aula) | C |
-| RN09 | Alerta com fator "frequência baixa" em `ALERTA_RISCO`; consulta de apoio | C e D |
-| RN10 | `CHECK` em `NOTA.valor`; PK composta (aluno, avaliação) | C |
-| RN11 | Alerta com fator "queda de desempenho" em `ALERTA_RISCO` | C e D |
-| RN12 | FKs e `CHECK` (nível, status) em `ALERTA_RISCO` | D |
-| RN13 | FK de `INTERVENCAO` para `ALERTA_RISCO` e para quem registrou | D |
-
-*(A coluna "Onde aparece no modelo" deve ser conferida pelos donos dos módulos na integração final.)*
-
-
-
-
 ---
 
 ## 2. MER
