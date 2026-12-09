@@ -686,7 +686,8 @@ Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer pouca
 
 ---
 
-**Responsáveis:** Danilo Nunes Santos & Maria Jaqueline Germano Pinheiro 
+**Responsáveis:** Danilo Nunes Santos & Maria Jaqueline Germano Pinheiro
+ 
 Foram elaboradas seis consultas com o objetivo de demonstrar como o banco de dados pode ser utilizado para obter informações importantes sobre os alunos, acompanhar seu desempenho e identificar possíveis situações de risco de evasão escolar.
 
   ### 1. Consulta de alertas de risco
