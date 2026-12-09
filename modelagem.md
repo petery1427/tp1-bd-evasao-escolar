@@ -311,7 +311,7 @@ Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escol
 
 ## Representação Gráfica
 
-![DER de Evasão Escolar](img/DER_Evasao_Escolar.png.jpg.jpeg)
+![DER de Evasão Escolar](tp1/tp1/img/DER_Evasao_Escolar.png.jpg.jpeg)
 
 ---
 
