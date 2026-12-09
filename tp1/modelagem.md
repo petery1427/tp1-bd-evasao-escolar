@@ -462,8 +462,6 @@ Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer pouca
 
 
 
-<img width="823" height="603" alt="image" src="https://github.com/user-attachments/assets/443ef6f7-5cec-4727-bd81-7d99740971e2" />
-
 
 ## 7. Consultas em Linguagem Natural
 
