@@ -525,7 +525,7 @@ As regras RN09 e RN11 (geração dos alertas por frequência baixa e queda de de
 
 ## 5. Normalização
 
-**Responsável:** [João Gabriel de Alencar Fonseca]
+**Responsável:** João Gabriel de Alencar Fonseca
 
 Para validar o modelo até a 3FN, partimos de uma tabela única que simula os registros antes dispersos em diários e planilhas da escola (`BOLETIM`).
 
