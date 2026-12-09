@@ -444,7 +444,21 @@ Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer pouca
 |1           |2024001    |2008-03-15       |
 |2           |2024002    |2007-11-15       |
 
----
+---### Amostra de Dados
+
+#### Tabela TURMA
+
+| id_turma (PK) | ano_letivo |
+|---|---|
+| T001 | 2026 |
+
+#### Tabela ALERTA_RISCO
+
+| id_alerta (PK) | cpf_aluno (FK) | id_fator (FK) | data | nivel | status |
+|---|---|---|---|---|---|
+| A001 | 12345678900 | F001 | 2026-03-15 | Alto | Em acompanhamento |
+| A002 | 98765432100 | F002 | 2026-04-10 | Médio | Pendente |
+
 
 ## 7. Consultas em Linguagem Natural
 
