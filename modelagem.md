@@ -441,7 +441,6 @@ A especialização apresenta **USUARIO** como supertipo e **ESTUDANTE**, **PROFE
 Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), contemplando as entidades, seus atributos, a especialização ISA e os relacionamentos com suas respectivas cardinalidades.
 
 ## 4. Esquema Relacional
-## 4. Esquema Relacional
 
 **Responsável:** [Pedro igor medeiros]
 
