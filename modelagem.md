@@ -163,19 +163,16 @@ O modelo é organizado em quatro módulos. Os detalhes de atributos, chaves e ca
 | Entidade fraca **ou** hierarquia, com mapeamento justificado | Ambas: `AULA` (entidade fraca) e `PESSOA` e seus subtipos (hierarquia) |
 
 ---
-
 ## 2. MER
 
 **Responsável:** Gledson Do Nascimento Silva
 
-# MER — Educação: Evasão Escolar
-
-Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escolar" (notação de Chen).
+Modelo Entidade-Relacionamento (textual e conceitual) **"Educação: Evasão Escolar"** (notação de Chen).
 
 **Legenda**
 
-- **Atributo em negrito** = identificador (chave parcial, quando indicado).
-- `1`, `N`, `M` = cardinalidade de cada lado do relacionamento.
+- **Atributo em negrito** = identificador (ou chave parcial, quando indicado).
+- `1`, `N`, `M` = cardinalidade máxima de cada lado do relacionamento.
 - Participação **total** = todas as ocorrências da entidade participam do relacionamento (linha dupla no DER). Participação **parcial** = linha simples.
 
 **Módulos**
@@ -187,118 +184,156 @@ Modelo Entidade-Relacionamento (textual e conceitual) "Educação: Evasão Escol
 
 ---
 
-## A — Pessoas
+### A — Pessoas
 
-### Entidades
+#### Entidades
 
 - **PESSOA** (**CPF**, nome, contato, data_nascimento)
-- **RESPONSAVEL** — especialização de PESSOA
-- **ALUNO** — especialização de PESSOA
-- **PROFESSOR** — especialização de PESSOA
-- **GESTOR** — especialização de PESSOA
+- **RESPONSAVEL** — especialização de `PESSOA` (sem atributos próprios)
+- **ALUNO** (`codigo_aluno`) — especialização de `PESSOA`
+- **PROFESSOR** (`formacao`) — especialização de `PESSOA`
+- **GESTOR** (`cargo`) — especialização de `PESSOA`
 
-### Generalização / Especialização
+#### Generalização / Especialização
 
-- **ISA:** PESSOA se especializa em RESPONSAVEL, ALUNO, PROFESSOR e GESTOR.
-  - Restrição: **total e sobreposta** (toda PESSOA é ao menos um dos tipos e pode ser mais de um).
+- **ISA:** `PESSOA` se especializa em `RESPONSAVEL`, `ALUNO`, `PROFESSOR` e `GESTOR`.
+  - Restrição: **total e sobreposta** (toda `PESSOA` exerce ao menos um dos papéis e pode exercer mais de um simultaneamente).
 
-### Relacionamentos
+#### Relacionamentos
 
 - **responde_por**
-  - Entidades: RESPONSAVEL (M) — ALUNO (N)
-  - Cardinalidade: N:M
-  - Participação: ALUNO total; RESPONSAVEL parcial
-  - Atributos: responsavel_principal, parentesco
-  - Leitura: um RESPONSAVEL responde por vários ALUNOs; todo ALUNO tem ao menos um RESPONSAVEL.
+  - Entidades: `RESPONSAVEL` (M) — `ALUNO` (N)
+  - Cardinalidade: `N:M`
+  - Participação: `ALUNO` total; `RESPONSAVEL` parcial
+  - Atributos: `parentesco`, `responsavel_principal`
+  - Leitura: um `RESPONSAVEL` responde por vários `ALUNO`s; todo `ALUNO` possui ao menos um `RESPONSAVEL` (RN02).
 
 ---
 
-## B — Estrutura acadêmica
+### B — Estrutura acadêmica
 
-### Entidades
+#### Entidades
 
-- **MATRICULA** (data_matricula, situacao, data_saida)
-- **TURMA** (ano_letivo)
-- **DISCIPLINA** (componente_curricular)
-- **OFERTA** (sem atributos)
-- **MOTIVO_EVASAO** (sem atributos)
-- Entidades de outros módulos usadas aqui: ALUNO (A), PROFESSOR (A)
+- **TURMA** (`nome`, `ano_letivo`)
+- **DISCIPLINA** (`nome`, `carga_horaria`)
+- **MOTIVO_EVASAO** (`descricao`)
+- **OFERTA** (entidade associativa — sem atributos próprios)
+- **MATRICULA** (entidade associativa — `data_matricula`, `situacao`, `data_saida`)
+- Entidades de outros módulos usadas aqui: `ALUNO` (A), `PROFESSOR` (A)
+
+#### Relacionamentos
+
+- **faz** (compõe a entidade associativa `MATRICULA`)
+  - Entidades: `ALUNO` (1) — `MATRICULA` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `MATRICULA` total; `ALUNO` parcial
+  - Leitura: um `ALUNO` realiza várias `MATRICULA`s ao longo do tempo; toda `MATRICULA` pertence a um único `ALUNO`.
+
+- **refere_se_a** (compõe a entidade associativa `MATRICULA`)
+  - Entidades: `TURMA` (1) — `MATRICULA` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `MATRICULA` total; `TURMA` parcial
+  - Leitura: uma `TURMA` possui várias `MATRICULA`s; toda `MATRICULA` refere-se a uma única `TURMA`.
+
+- **justifica_evasao**
+  - Entidades: `MOTIVO_EVASAO` (1) — `MATRICULA` (N)
+  - Cardinalidade: `1:N`
+  - Participação: parcial em ambos (obrigatória para `MATRICULA` apenas quando `situacao = 'evadida'`, conforme RN05)
+  - Leitura: um `MOTIVO_EVASAO` pode justificar várias `MATRICULA`s evadidas; uma `MATRICULA` possui no máximo um `MOTIVO_EVASAO`.
+
+- **tem_oferta** (compõe a entidade associativa `OFERTA`)
+  - Entidades: `TURMA` (1) — `OFERTA` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `OFERTA` total; `TURMA` parcial
+  - Leitura: uma `TURMA` possui várias `OFERTA`s de disciplinas; toda `OFERTA` pertence a uma única `TURMA`.
+
+- **e_ofertada** (compõe a entidade associativa `OFERTA`)
+  - Entidades: `DISCIPLINA` (1) — `OFERTA` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `OFERTA` total; `DISCIPLINA` parcial
+  - Leitura: uma `DISCIPLINA` pode ser ofertada em várias turmas (`OFERTA`s); toda `OFERTA` corresponde a uma única `DISCIPLINA`.
+
+- **leciona**
+  - Entidades: `PROFESSOR` (1) — `OFERTA` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `OFERTA` total; `PROFESSOR` parcial
+  - Leitura: um `PROFESSOR` leciona várias `OFERTA`s; toda `OFERTA` tem um único `PROFESSOR` responsável (RN06).
 
 ---
 
-## C — Frequência e desempenho
+### C — Frequência e desempenho
 
-### Entidades
+#### Entidades
 
-- **AULA** (**numero_sequencial**, data, conteudo) — entidade fraca; `numero_sequencial` é chave parcial; identificada por OFERTA
-- **AVALIACAO** (tipo, periodo_letivo, data, valor_maximo)
-- Entidades de outros módulos usadas aqui: ALUNO (A), OFERTA (B)
+- **AULA** (**nr_aula**, `data_aula`, `conteudo`) — **entidade fraca**; `nr_aula` é chave parcial; identificada por `OFERTA`
+- **AVALIACAO** (`tipo`, `periodo_letivo`, `data_avaliacao`, `valor_maximo`)
+- Entidades de outros módulos usadas aqui: `ALUNO` (A), `OFERTA` (B)
 
-### Relacionamentos
+#### Relacionamentos
 
 - **possui_aula** (relacionamento identificador)
-  - Entidades: OFERTA (1) — AULA (N)
-  - Cardinalidade: 1:N
-  - Participação: AULA total; OFERTA parcial
-  - Leitura: uma OFERTA possui várias AULAs; toda AULA depende de uma OFERTA para ser identificada.
+  - Entidades: `OFERTA` (1) — `AULA` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `AULA` total; `OFERTA` parcial
+  - Leitura: uma `OFERTA` possui várias `AULA`s; toda `AULA` depende de uma `OFERTA` para ser identificada (RN07).
 
 - **possui_avaliacao**
-  - Entidades: OFERTA (1) — AVALIACAO (N)
-  - Cardinalidade: 1:N
-  - Participação: AVALIACAO total; OFERTA parcial
-  - Leitura: uma OFERTA possui várias AVALIACOES; toda AVALIACAO pertence a uma OFERTA.
+  - Entidades: `OFERTA` (1) — `AVALIACAO` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `AVALIACAO` total; `OFERTA` parcial
+  - Leitura: uma `OFERTA` possui várias `AVALIACAO`s; toda `AVALIACAO` pertence a uma `OFERTA` (RN10).
 
 - **frequenta**
-  - Entidades: ALUNO (N) — AULA (M)
-  - Cardinalidade: N:M
+  - Entidades: `ALUNO` (N) — `AULA` (M)
+  - Cardinalidade: `N:M`
   - Participação: parcial em ambos
-  - Atributos: presente, justificativa
-  - Leitura: um ALUNO frequenta várias AULAs; uma AULA é frequentada por vários ALUNOs.
+  - Atributos: `presente`, `justificativa`
+  - Leitura: um `ALUNO` frequenta várias `AULA`s; uma `AULA` é frequentada por vários `ALUNO`s (RN08).
 
-- **é_avaliado_em**
-  - Entidades: ALUNO (N) — AVALIACAO (M)
-  - Cardinalidade: N:M
+- **e_avaliado_em**
+  - Entidades: `ALUNO` (N) — `AVALIACAO` (M)
+  - Cardinalidade: `N:M`
   - Participação: parcial em ambos
-  - Atributos: nota, entregue
-  - Leitura: um ALUNO é avaliado em várias AVALIACOES; uma AVALIACAO avalia vários ALUNOs.
+  - Atributos: `nota`, `entregue`
+  - Leitura: um `ALUNO` é avaliado em várias `AVALIACAO`s; uma `AVALIACAO` avalia vários `ALUNO`s (RN10).
 
 ---
 
-## D — Risco e ação
+### D — Risco e ação
 
-### Entidades
+#### Entidades
 
-- **ALERTA_RISCO** (data, nivel, status)
-- **FATOR_RISCO** (sem atributos)
-- **INTERVENCAO** (data, tipo, responsavel_registro, resultado)
-- Entidades de outros módulos usadas aqui: ALUNO (A), PROFESSOR (A), GESTOR (A)
+- **FATOR_RISCO** (`nome`, `descricao`)
+- **ALERTA_RISCO** (`data_alerta`, `nivel`, `status`)
+- **INTERVENCAO** (`data_intervencao`, `tipo`, `resultado`)
+- Entidades de outros módulos usadas aqui: `ALUNO` (A), `PROFESSOR` (A), `GESTOR` (A)
 
-### Relacionamentos
+#### Relacionamentos
 
 - **recebe**
-  - Entidades: ALUNO (1) — ALERTA_RISCO (N)
-  - Cardinalidade: 1:N
-  - Participação: parcial em ambos
-  - Leitura: um ALUNO recebe vários ALERTAS_RISCO.
+  - Entidades: `ALUNO` (1) — `ALERTA_RISCO` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `ALERTA_RISCO` total; `ALUNO` parcial
+  - Leitura: um `ALUNO` recebe vários `ALERTA_RISCO`s; todo `ALERTA_RISCO` pertence a um único `ALUNO` (RN12).
 
 - **originado_por**
-  - Entidades: FATOR_RISCO (1) — ALERTA_RISCO (N)
-  - Cardinalidade: 1:N
-  - Participação: ALERTA_RISCO total; FATOR_RISCO parcial
-  - Leitura: todo ALERTA_RISCO é originado por um FATOR_RISCO; um FATOR_RISCO pode originar vários ALERTAS_RISCO.
+  - Entidades: `FATOR_RISCO` (1) — `ALERTA_RISCO` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `ALERTA_RISCO` total; `FATOR_RISCO` parcial
+  - Leitura: todo `ALERTA_RISCO` é originado por um `FATOR_RISCO`; um `FATOR_RISCO` pode originar vários `ALERTA_RISCO`s (RN12).
 
 - **gera**
-  - Entidades: ALERTA_RISCO (1) — INTERVENCAO (N)
-  - Cardinalidade: 1:N
-  - Participação: INTERVENCAO total; ALERTA_RISCO parcial
-  - Leitura: um ALERTA_RISCO gera várias INTERVENCOES; toda INTERVENCAO é gerada por um ALERTA_RISCO.
+  - Entidades: `ALERTA_RISCO` (1) — `INTERVENCAO` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `INTERVENCAO` total; `ALERTA_RISCO` parcial
+  - Leitura: um `ALERTA_RISCO` gera várias `INTERVENCAO`s; toda `INTERVENCAO` está vinculada a um único `ALERTA_RISCO` (RN13).
 
 - **registra**
-  - Entidades: PROFESSOR (1) ou GESTOR (1) — INTERVENCAO (N)
-  - Cardinalidade: 1:N
-  - Participação: parcial
-  - Restrição: a INTERVENCAO é registrada por PROFESSOR **ou** GESTOR (RN13).
-  - Leitura: um PROFESSOR ou um GESTOR registra várias INTERVENCOES.
+  - Entidades: `PROFESSOR` (1) ou `GESTOR` (1) — `INTERVENCAO` (N)
+  - Cardinalidade: `1:N`
+  - Participação: `INTERVENCAO` total (arco exclusivo); `PROFESSOR` e `GESTOR` parciais
+  - Restrição: cada `INTERVENCAO` é registrada por **exatamente um** `PROFESSOR` **ou** **um** `GESTOR` (RN13).
+  - Leitura: um `PROFESSOR` ou um `GESTOR` registra várias `INTERVENCAO`s.
 
 ## 3. DER
 
