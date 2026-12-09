@@ -420,47 +420,51 @@ Este documento apresenta a estrutura do Diagrama Entidade-Relacionamento (DER), 
 
 Nesta etapa, tendo em vista a grande quantidade de tuplas, decidimos fazer poucas tabelas em que se conectam, assim ficando mais simples de entender e explicar, sem fazer algo exorbitante.
 
-### PESSOA (5 TUPLAS)
-| id_pessoa (PK) | cpf (UQ) | nome | contato | data_nascimento |
-|---|---|---|---|---|
-| 1 | 11111111111 | Ana Silva | 88990000001 | 2008-03-12 |
-| 2 | 22222222222 | Bruno Costa | 88990000002 | 2007-07-20 |
-| 3 | 33333333333 | Carla Souza | 88990000003 | 2008-11-05 |
-| 4 | 44444444444 | Marcos Oliveira | 88990000004 | 1985-04-10 |
-| 5 | 55555555555 | Júlia Ferreira | 88990000005 | 1990-06-18 |
+### OFERTA (5 tuplas)
 
-### ALUNO (3 TUPLAS)
-| id_aluno (PK/FK) | codigo_aluno (UQ) |
+| id_oferta (PK) | id_turma (FK) | id_disciplina (FK) | id_professor (FK) |
+|---|---|---|---|
+| 1 | 1 | 1 | 4 |
+| 2 | 1 | 2 | 5 |
+| 3 | 2 | 3 | 4 |
+| 4 | 2 | 4 | 5 |
+| 5 | 3 | 5 | 4 |
+
+###  MOTIVO_EVASAO (5 tuplas)
+
+| id_motivo_evasao (PK) | descricao |
 |---|---|
-| 1 | ALU001 |
-| 2 | ALU002 |
-| 3 | ALU003 |
+| 1 | Dificuldade financeira |
+| 2 | Mudança de cidade |
+| 3 | Desinteresse escolar |
+| 4 | Necessidade de trabalhar |
+| 5 | Problemas familiares |
 
-### PROFESSOR (2 TUPLAS)
-| id_professor (PK/FK) | formacao |
-|---|---|
-| 4 | Matemática |
-| 5 | Letras |
+###  MATRICULA (3 tuplas)
 
-### TURMA (5 TUPLAS)
-| id_turma (PK) | nome | ano_letivo |
+| id_matricula (PK) | id_aluno (FK) | id_turma (FK) | data_matricula | situacao | data_saida | id_motivo_evasao (FK) |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | 2026-01-10 | ativa | NULL | NULL |
+| 2 | 2 | 1 | 2026-01-10 | ativa | NULL | NULL |
+| 3 | 3 | 2 | 2026-01-11 | evadida | 2026-05-15 | 1 |
+
+### FATOR_RISCO (5 tuplas)
+
+| id_fator_risco (PK) | nome (UQ) | descricao |
 |---|---|---|
-| 1 | 1º Ano A | 2026 |
-| 2 | 1º Ano B | 2026 |
-| 3 | 2º Ano A | 2026 |
-| 4 | 2º Ano B | 2026 |
-| 5 | 3º Ano A | 2026 |
+| 1 | frequencia_baixa | Muitas faltas nas aulas |
+| 2 | queda_desempenho | Redução das notas |
+| 3 | desinteresse | Baixo envolvimento escolar |
+| 4 | dificuldade_financeira | Problemas financeiros familiares |
+| 5 | abandono_atividades | Falta de participação nas atividades |
 
-### DISCIPLINA (5 TUPLAS)
-| id_disciplina (PK) | nome (UQ) | carga_horaria |
-|---|---|---|
-| 1 | Matemática | 80 |
-| 2 | Português | 80 |
-| 3 | História | 60 |
-| 4 | Geografia | 60 |
-| 5 | Ciências | 60 |
+### ALERTA_RISCO (3 tuplas)
 
-
+| id_alerta_risco (PK) | id_aluno (FK) | id_fator_risco (FK) | data_alerta | nivel | status |
+|---|---|---|---|---|---|
+| 1 | 3 | 1 | 2026-03-01 | alto | aberto |
+| 2 | 2 | 2 | 2026-03-05 | medio | em_acompanhamento |
+| 3 | 1 | 3 | 2026-03-08 | baixo | resolvido |
 
 
 ## 7. Consultas em Linguagem Natural
